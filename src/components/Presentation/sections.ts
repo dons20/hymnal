@@ -5,6 +5,13 @@ export type Section = {
   content: string | VocalPart[][];
 };
 
+export function lyricLines(text: string) {
+  return text
+    .trim()
+    .split(/\r?\n/)
+    .map((line) => line.trim() || '\u00a0');
+}
+
 // Keep each call with its response when advancing through a long chorus.
 function groupVoices(parts: VocalPart[]) {
   const pairs: VocalPart[][] = [];

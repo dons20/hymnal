@@ -64,14 +64,18 @@
 }
 .paper {
   font: var(--weight) 32px/1.34 var(--reading);
-  width: fit-content;
-  max-width: 92%;
+  width: 94%;
   margin: auto;
   letter-spacing: 0.001em;
   overflow-wrap: anywhere;
-  &[data-paired='true'] {
-    width: 94%;
+  &:not([data-paired='true']) {
+    padding-left: var(--voice-gutter, 0px);
   }
+}
+.measure {
+  position: absolute;
+  visibility: hidden;
+  inset: 0 auto auto 0;
 }
 .line {
   padding-left: 0.8em;
@@ -91,13 +95,13 @@
 }
 .part {
   display: grid;
-  grid-template-columns: 1.3em minmax(0, 1fr);
-  gap: 0.34em;
+  grid-template-columns: var(--voice-gutter) minmax(0, 1fr);
   align-items: baseline;
   & + & {
     margin-top: 0.2em;
   }
   > span {
+    padding-right: 0.4em;
     font-size: 0.79em;
     font-weight: 700;
     text-align: center;

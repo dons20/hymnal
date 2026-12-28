@@ -1,15 +1,12 @@
 import styles from './Presentation.module.scss';
-import { Section } from './sections';
+import { lyricLines, Section } from './sections';
 
 function Lines({ text }: { text: string }) {
-  return text
-    .trim()
-    .split(/\r?\n/)
-    .map((line, i) => (
-      <div className={styles.line} data-line key={i}>
-        {line.trim() || '\u00a0'}
-      </div>
-    ));
+  return lyricLines(text).map((line, i) => (
+    <div className={styles.line} data-line key={i}>
+      {line}
+    </div>
+  ));
 }
 
 export default function Lyrics({ content }: Pick<Section, 'content'>) {

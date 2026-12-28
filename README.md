@@ -46,6 +46,8 @@ Select the projector icon in the library or **Present** in the reader. The app r
 | Settings · Light | [View desktop](./promo/desktop-settings-light.png) | [View mobile](./promo/mobile-settings-light.png) |
 | Settings · Dark | [View desktop](./promo/desktop-settings.png) | [View mobile](./promo/mobile-settings.png) |
 | Presentation settings | [View desktop](./promo/desktop-projection-settings.png) | [View mobile](./promo/mobile-projection-settings.png) |
+| Hymn 3 · Verse | [View desktop](./promo/desktop-hymn-3-verse.png) | [View mobile](./promo/mobile-hymn-3-verse.png) |
+| Hymn 3 · Chorus | [View desktop](./promo/desktop-hymn-3-chorus.png) | [View mobile](./promo/mobile-hymn-3-chorus.png) |
 | Verse | [View desktop](./promo/desktop-verse.png) | [View mobile](./promo/mobile-verse.png) |
 | Projection · Light | [View desktop](./promo/desktop-projection-light.png) | [View mobile](./promo/mobile-projection-light.png) |
 | Hymn 133 · Chorus | [View desktop](./promo/desktop-chorus.png) | [View mobile](./promo/mobile-chorus.png) |

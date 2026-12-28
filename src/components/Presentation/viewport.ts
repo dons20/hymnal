@@ -1,53 +1,4 @@
-// Each verse or chorus is a single scrollable section. Fit the actual rendered
-// lines, keeping the chosen text size within a small range even on short screens.
-const plain = [
-  [1, 1.34, 88],
-  [1, 1.24, 94],
-  [0.96, 1.24, 94],
-  [0.92, 1.24, 94],
-  [0.88, 1.24, 94],
-  [0.86, 1.24, 94],
-  [0.84, 1.24, 94],
-];
-const paired = [
-  [1, 1.28, 94],
-  [0.96, 1.24, 94],
-  [0.92, 1.24, 94],
-  [0.88, 1.24, 94],
-];
-
-function fit(paper: HTMLElement, height: number, target: number) {
-  const pairs = Array.from(paper.querySelectorAll('[data-exchange]'));
-  paper.style.marginTop = '0';
-  paper.style.removeProperty('--slot');
-  let best = '';
-  let wraps = Infinity;
-  for (const [factor, spacing, width] of pairs.length ? paired : plain) {
-    paper.style.fontSize = `${Math.max(17, target * factor)}px`;
-    paper.style.lineHeight = String(spacing);
-    paper.style.maxWidth = `${width}%`;
-    const actual = paper.getBoundingClientRect().height;
-    if (actual <= height) {
-      if (pairs.length) break;
-      // Prefer complete lines over a larger font that wraps a single word.
-      const extra =
-        Math.round(actual / parseFloat(getComputedStyle(paper).lineHeight)) -
-        paper.childElementCount;
-      if (extra < wraps) {
-        best = paper.style.cssText;
-        wraps = extra;
-      }
-      if (!extra) break;
-    }
-    if (pairs.length && pairs.every((pair) => pair.getBoundingClientRect().height <= height / 2)) {
-      paper.style.setProperty('--slot', `${height / 2}px`);
-      break;
-    }
-  }
-  if (best) paper.style.cssText = best;
-  const space = height - paper.getBoundingClientRect().height;
-  paper.style.marginTop = `${Math.max(0, space / 2)}px`;
-}
+import { fitPairs, measureHymn } from './layout';
 
 export function scrollPosition(pane: HTMLElement) {
   const visible = pane.clientHeight;
@@ -62,6 +13,8 @@ export function scrollPosition(pane: HTMLElement) {
 
 export function createViewport(pane: HTMLElement, paper: HTMLElement) {
   let lineHeight = 32;
+  let measuredSong: Song | undefined;
+  let column: ReturnType<typeof measureHymn>;
   let goal: number | null = null;
   let timer: number;
   const limit = () => pane.scrollHeight - pane.clientHeight;
@@ -72,7 +25,7 @@ export function createViewport(pane: HTMLElement, paper: HTMLElement) {
     window.clearTimeout(timer);
   }
 
-  function layout(scale: number, reset?: 'top' | 'bottom') {
+  function layout(song: Song, scale: number, reset?: 'top' | 'bottom') {
     const height = pane.clientHeight;
     if (!height) return;
     // Preserve the top visible line when a projector changes resolution or fonts load.
@@ -88,7 +41,14 @@ export function createViewport(pane: HTMLElement, paper: HTMLElement) {
     const stage = pane.parentElement!;
     const target =
       (Math.max(21, Math.min(stage.clientWidth * 0.041, stage.clientHeight * 0.075)) * scale) / 100;
-    fit(paper, height, target);
+    // Navigation reuses the column. Resize, font and scale changes remeasure it.
+    if (!reset || song !== measuredSong) {
+      column = measureHymn(pane, song, target);
+      measuredSong = song;
+    }
+    paper.style.removeProperty('--slot');
+    if (paper.dataset.paired === 'true') fitPairs(paper, height, target);
+    else Object.assign(paper.style, column);
     lineHeight = parseFloat(getComputedStyle(paper).lineHeight);
     if (reset === 'bottom' || (!reset && end)) pane.scrollTop = limit();
     else if (anchor) {

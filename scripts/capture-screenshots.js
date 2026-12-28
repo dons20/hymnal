@@ -1,4 +1,5 @@
 // Run against a local build with APP_URL=http://localhost:4173 node scripts/capture-screenshots.js
+const assert = require('node:assert/strict');
 const path = require('node:path');
 const { chromium, devices } = require('playwright');
 
@@ -101,6 +102,34 @@ async function capture(browser, mobile) {
   await search.press('Enter');
   await page.keyboard.press('t');
   await shot('projection-light');
+
+  await page.keyboard.press('t');
+  await page.keyboard.press('n');
+  await search.fill('3');
+  await search.press('Enter');
+  await shot('hymn-3-verse');
+  // This hymn alternates long, wrapped verses with a short four-line chorus.
+  // Check the actual text origin, which depends on browser font metrics.
+  const origin = () =>
+    page
+      .locator('[data-line]')
+      .first()
+      .evaluate((line) => {
+        const range = document.createRange();
+        range.selectNodeContents(line);
+        const { x, y } = range.getClientRects()[0];
+        return [x, y, getComputedStyle(line).fontSize];
+      });
+  const first = await origin();
+  for (let i = 1; i < 8; i++) {
+    await page.keyboard.press('ArrowRight');
+    await page
+      .getByText(`${i % 2 ? 'Chorus' : 'Verse'} ${Math.floor(i / 2) + 1} of 4`, { exact: true })
+      .first()
+      .waitFor();
+    if (i === 1) await shot('hymn-3-chorus');
+    assert.deepEqual(await origin(), first, `Hymn 3 moved at section ${i + 1} on ${device}`);
+  }
   await page.close();
 }
 

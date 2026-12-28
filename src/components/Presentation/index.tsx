@@ -39,6 +39,7 @@ export default function Presentation({
   const stage = useRef<HTMLElement>(null);
   const controls = useControls(stage);
   const { pane, paper, viewport, progress, update } = useViewport(
+    song,
     position,
     preferences.scale,
     preferences.font

@@ -2,6 +2,7 @@ import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { createViewport, scrollPosition } from './viewport';
 
 export function useViewport(
+  song: Song,
   position: { index: number; fromEnd: boolean },
   scale: number,
   font: string
@@ -12,7 +13,7 @@ export function useViewport(
   const [progress, setProgress] = useState({ above: false, below: false, fraction: 0, size: 1 });
   const update = () => setProgress(scrollPosition(pane.current!));
   const reflow = useEffectEvent((reset?: 'top' | 'bottom') => {
-    viewport.current?.layout(scale, reset);
+    viewport.current?.layout(song, scale, reset);
     update();
   });
 
@@ -40,7 +41,7 @@ export function useViewport(
     const reset = last.current !== position;
     last.current = position;
     reflow(reset ? (position.fromEnd ? 'bottom' : 'top') : undefined);
-  }, [position, scale, font]);
+  }, [song, position, scale, font]);
 
   return { pane, paper, viewport, progress, update };
 }
