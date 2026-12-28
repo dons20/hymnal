@@ -83,9 +83,14 @@ async function capture(browser, mobile) {
   await shot('number');
   await activate(button('Present hymn 133'));
   await page.getByRole('main', { name: 'Hymn projection' }).waitFor();
+  const progress = page.getByRole('progressbar', { name: 'Hymn progress' });
+  const exit = await button('Leave presentation').boundingBox();
+  assert.ok(exit.y < 32 && exit.x > page.viewportSize().width * 0.8);
+  assert.equal(await progress.getAttribute('aria-valuenow'), '1');
   await shot('verse');
   await page.keyboard.press('ArrowRight');
   await page.getByText('Chorus 1 of 3', { exact: true }).first().waitFor();
+  assert.equal(await progress.getAttribute('aria-valuenow'), '2');
   await shot('chorus');
   await activate(button('Show presentation controls'));
   await shot('controls');
@@ -93,11 +98,15 @@ async function capture(browser, mobile) {
   await shot('projection-settings');
   await activate(button('Done'));
   await page.keyboard.press('n');
-  await search.fill('23');
+  const checkFocus = async () =>
+    assert.equal(await search.evaluate((el) => el === document.activeElement), !mobile);
+  await checkFocus();
+  if (!mobile) await search.fill('23');
   await shot('next-hymn');
   await search.fill('solid rock');
   await search.press('Enter');
   await page.getByRole('searchbox', { name: 'Search all hymns' }).waitFor();
+  await checkFocus();
   await shot('lookup');
   await search.press('Enter');
   await page.keyboard.press('t');

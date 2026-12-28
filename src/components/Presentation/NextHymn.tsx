@@ -1,42 +1,40 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { Ref, useLayoutEffect, useRef, useState } from 'react';
 import styles from './NextHymn.module.scss';
 import {
   IconArrowLeft,
   IconCornerDownLeft,
   IconHeart,
   IconListSearch,
-  IconX,
+  IconRotate2,
 } from '@tabler/icons-react';
 import { useWindowEvent } from '@mantine/hooks';
 import { useMainContext } from '@/utils/context';
 import Results, { resultCount } from '../Songs/Results';
 import { numeric, useResults } from '../Songs/search';
 import SearchBox from '../Songs/SearchBox';
+import TopBar from './TopBar';
 
 type Props = {
   song: Song;
-  onResume: () => void;
   onLeave: () => void;
   onStart: (song: Song) => void;
 };
 
 function Lookup({
+  ref,
   initial,
   onBack,
   onStart,
 }: {
+  ref: Ref<HTMLInputElement>;
   initial: string;
   onBack: () => void;
   onStart: (song: Song) => void;
 }) {
   const [query, setQuery] = useState(initial);
   const [saved, setSaved] = useState(false);
-  const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const results = useResults(query, saved);
-  useLayoutEffect(() => {
-    input.current?.focus();
-  }, []);
   useLayoutEffect(() => {
     list.current!.scrollTop = 0;
   }, [query, saved]);
@@ -47,7 +45,7 @@ function Lookup({
           <IconArrowLeft />
         </button>
         <SearchBox
-          ref={input}
+          ref={ref}
           label="Search all hymns"
           query={query}
           onChange={setQuery}
@@ -84,10 +82,11 @@ function Lookup({
   );
 }
 
-export default function NextHymn({ song, onResume, onLeave, onStart }: Props) {
+export default function NextHymn({ song, onLeave, onStart }: Props) {
   const { songs } = useMainContext();
   const [query, setQuery] = useState('');
   const [browsing, setBrowsing] = useState(false);
+  const chooser = useRef<HTMLElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const value = query.trim();
   const number = numeric(value);
@@ -100,17 +99,20 @@ export default function NextHymn({ song, onResume, onLeave, onStart }: Props) {
       (number ? `No hymn ${value}. Choose 1–${songs.length}.` : 'Search titles and lyrics'));
 
   useLayoutEffect(() => {
-    if (!browsing) {
-      input.current?.focus();
-      input.current?.select();
+    // Give the new view focus without opening a touch keyboard over it.
+    if (window.matchMedia('(pointer: coarse), (max-width: 760px)').matches) {
+      chooser.current?.focus({ preventScroll: true });
+      return;
     }
+    input.current?.focus();
+    if (!browsing) input.current?.select();
   }, [browsing]);
 
   useWindowEvent('keydown', (event) => {
     if (event.key === 'Escape' || event.key === 'PageUp') {
       event.preventDefault();
       if (browsing && event.key === 'Escape') setBrowsing(false);
-      else onResume();
+      else onStart(song);
     }
   });
 
@@ -121,23 +123,20 @@ export default function NextHymn({ song, onResume, onLeave, onStart }: Props) {
   }
 
   return (
-    <main className={styles.chooser}>
-      <div className={styles.header}>
-        <button type="button" onClick={onResume}>
-          <IconArrowLeft />
-          Return to hymn
+    <main
+      className={styles.chooser}
+      ref={chooser}
+      tabIndex={-1}
+      aria-label={browsing ? 'Search hymns' : 'Next hymn'}
+    >
+      <TopBar onLeave={onLeave}>
+        <button type="button" onClick={() => onStart(song)}>
+          <IconRotate2 />
+          Restart hymn {song.number}
         </button>
-        <button
-          type="button"
-          title="Leave presentation"
-          aria-label="Leave presentation"
-          onClick={onLeave}
-        >
-          <IconX />
-        </button>
-      </div>
+      </TopBar>
       {browsing ? (
-        <Lookup initial={value} onBack={() => setBrowsing(false)} onStart={onStart} />
+        <Lookup ref={input} initial={value} onBack={() => setBrowsing(false)} onStart={onStart} />
       ) : (
         <div className={styles.board}>
           <div className={styles.entry}>

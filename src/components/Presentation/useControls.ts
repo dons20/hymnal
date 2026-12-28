@@ -33,7 +33,9 @@ export function useControls(stage: RefObject<HTMLElement | null>) {
     setVisible(true);
     if (keyboard) {
       requestAnimationFrame(() =>
-        dock.current?.querySelector('button')?.focus({ preventScroll: true })
+        dock.current
+          ?.querySelector<HTMLButtonElement>('button:enabled')
+          ?.focus({ preventScroll: true })
       );
     } else {
       stage.current?.focus({ preventScroll: true });

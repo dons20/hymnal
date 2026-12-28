@@ -3,19 +3,67 @@
   inset: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
   outline: none;
   touch-action: pan-y pinch-zoom;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   cursor: pointer;
-  padding: max(4cqh, env(safe-area-inset-top)) env(safe-area-inset-right)
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
     env(safe-area-inset-bottom) env(safe-area-inset-left);
   &[data-still='true'] {
     cursor: none;
   }
   &[inert] {
     visibility: hidden;
+  }
+}
+
+.top {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: clamp(44px, 5.5cqh, 72px);
+  padding-inline: max(6px, 2cqw);
+  button:last-child {
+    margin-left: auto;
+    color: var(--sub);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    &:hover {
+      color: var(--ink);
+    }
+  }
+}
+.progress {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: clamp(3px, 0.4cqw, 8px);
+  width: max-content;
+  max-width: 56%;
+  pointer-events: none;
+  span {
+    width: clamp(25px, 3.2cqw, 64px);
+    height: clamp(4px, 0.55cqh, 7px);
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--sub) 24%, var(--bg));
+    &[data-filled='true'] {
+      background: var(--blue);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color 180ms ease-out;
+    }
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background: GrayText;
+      &[data-filled='true'] {
+        background: Highlight;
+      }
+    }
   }
 }
 
@@ -56,7 +104,7 @@
 }
 .position {
   position: absolute;
-  grid-row: 1/2;
+  grid-row: 2/3;
   inset: 1% 1.15% 1% auto;
   pointer-events: none;
   width: clamp(4px, 0.62cqw, 11px);
@@ -169,7 +217,7 @@
 
 .dock,
 .reveal {
-  grid-area: 3/1;
+  grid-area: 4/1;
   &[inert] {
     opacity: 0;
     pointer-events: none;
@@ -198,7 +246,7 @@
   align-items: center;
   min-width: 0;
   background: color-mix(in srgb, var(--hover) 74%, var(--bg));
-  height: clamp(54px, 9cqh, 80px);
+  height: clamp(48px, 7.5cqh, 80px);
   padding: 0 2%;
   gap: 6px;
   cursor: default;
@@ -213,14 +261,16 @@
       outline-offset: -3px;
     }
   }
-  > button:first-child {
-    margin-right: clamp(0px, calc(40cqw - 320px), 96px);
+  // Balance the controls on the right while there is room for centred tabs.
+  &::before {
+    content: '';
+    flex: 1 1 0;
   }
-  > button:nth-child(2) {
-    margin-left: auto;
-  }
-  > nav + button {
-    margin-right: auto;
+  .tools {
+    display: flex;
+    flex: 1 1 0;
+    justify-content: end;
+    gap: inherit;
   }
 }
 .tabs {
@@ -274,19 +324,18 @@
 @media (max-width: 580px) and (min-height: 421px) {
   .dock {
     display: grid;
-    grid-template-columns: auto auto 1fr auto auto auto;
+    grid-template-columns: auto 1fr auto;
     grid-template-rows: 37px 42px;
     height: 82px;
     column-gap: 4px;
     padding: 0 9px;
-    > button {
+    &::before {
+      display: none;
+    }
+    > button,
+    .tools button {
       width: 38px;
       font-size: 16px;
-    }
-    > button:first-child,
-    > button:nth-child(2),
-    > nav + button {
-      margin: 0;
     }
     > nav + button {
       justify-self: start;
@@ -306,9 +355,6 @@
   }
 }
 @container (max-height:420px) {
-  .stage {
-    padding-top: 1cqh;
-  }
   .metadata {
     height: 34px;
   }

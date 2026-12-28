@@ -61,21 +61,39 @@ describe('Reader and presenter', () => {
     viewport.cancel();
   });
 
-  it('opens the chooser at the end, resumes and switches hymns by number', async () => {
+  it('tracks each verse and chorus and restarts the hymn from the chooser', async () => {
+    const user = userEvent.setup();
+    renderApp('/song/1', [{ ...SongsDB[0], verse: ['First', 'Second'], chorus: 'Refrain' }]);
+    await user.click(screen.getByRole('button', { name: 'Present' }));
+    const progress = screen.getByRole('progressbar', { name: 'Hymn progress' });
+    expect(progress).toHaveAttribute('aria-valuemax', '4');
+    expect(progress).toHaveAttribute('aria-valuenow', '1');
+    await user.keyboard('{ArrowRight}');
+    expect(progress).toHaveAttribute('aria-valuetext', 'Section 2 of 4');
+    await user.keyboard('{ArrowRight}{ArrowRight}');
+    expect(progress).toHaveAttribute('aria-valuenow', '4');
+    await user.keyboard('{ArrowLeft}');
+    expect(progress).toHaveAttribute('aria-valuenow', '3');
+    await user.keyboard('{ArrowRight}{PageDown}');
+    expect(screen.getByRole('searchbox')).toHaveFocus();
+    await user.click(screen.getByRole('button', { name: 'Restart hymn 1' }));
+    expect(screen.getByText('Verse 1 of 2')).toBeInTheDocument();
+    expect(progress).toHaveAttribute('aria-valuenow', '1');
+    await user.keyboard('{ArrowRight}n{PageUp}');
+    expect(progress).toHaveAttribute('aria-valuenow', '1');
+  });
+
+  it('switches hymns by number without opening the controls', async () => {
     const user = userEvent.setup();
     renderApp('/song/1', [{ ...SongsDB[0], verse: ['Verse'], chorus: '' }, SongsDB[1]]);
     await user.click(screen.getByRole('button', { name: 'Present' }));
-    await user.keyboard('{PageDown}');
-    expect(screen.getByRole('heading', { name: 'Next hymn' })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Return to hymn' }));
-    expect(screen.getByText('Verse 1 of 1')).toBeInTheDocument();
     await user.keyboard('n999');
     expect(screen.getByRole('searchbox')).toHaveValue('2');
     await user.keyboard('{Enter}');
     expect(screen.getByRole('main', { name: 'Hymn projection' })).toHaveTextContent(
       SongsDB[1].title
     );
-    await user.keyboard('{Escape}');
+    await user.click(screen.getByRole('button', { name: 'Leave presentation' }));
     expect(screen.getByRole('heading')).toHaveTextContent(SongsDB[1].title);
   });
 });

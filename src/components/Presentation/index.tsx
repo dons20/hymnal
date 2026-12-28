@@ -7,6 +7,7 @@ import Controls from './Controls';
 import Lyrics from './Lyrics';
 import NextHymn from './NextHymn';
 import { sectionsFor } from './sections';
+import TopBar from './TopBar';
 import { useControls } from './useControls';
 import { useViewport } from './useViewport';
 import { useWakeLock } from './useWakeLock';
@@ -176,6 +177,20 @@ export default function Presentation({
                 : 1);
         }}
       >
+        <TopBar onLeave={() => onLeave(song)}>
+          <div
+            className={styles.progress}
+            role="progressbar"
+            aria-label="Hymn progress"
+            aria-valuemax={sections.length}
+            aria-valuenow={index + 1}
+            aria-valuetext={`Section ${index + 1} of ${sections.length}`}
+          >
+            {sections.map((_, i) => (
+              <span key={i} data-filled={i <= index} />
+            ))}
+          </div>
+        </TopBar>
         <div
           ref={pane}
           onScroll={update}
@@ -236,17 +251,9 @@ export default function Presentation({
             controls.hide();
             onSettings();
           }}
-          onLeave={() => onLeave(song)}
         />
       </main>
-      {choosing && (
-        <NextHymn
-          song={song}
-          onLeave={() => onLeave(song)}
-          onResume={() => setChoosing(false)}
-          onStart={start}
-        />
-      )}
+      {choosing && <NextHymn song={song} onLeave={() => onLeave(song)} onStart={start} />}
     </>
   );
 }

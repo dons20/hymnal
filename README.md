@@ -14,6 +14,8 @@ In the index, press Enter to open the first result. Use the heart to save a favo
 
 Select the projector icon in the library or **Present** in the reader. The app requests full screen when the browser allows it. To reveal the controls, pause the pointer at the bottom, tap the chevron or press Tab. On a mirrored display, the congregation can also see the controls and search.
 
+Each segment at the top represents one verse or chorus. The vertical indicator on the right shows how far you’ve scrolled within a longer section. On touch screens, tap the search field in **Next hymn** to bring up the keyboard.
+
 | Action | Controls |
 | --- | --- |
 | Reveal more lines, then advance at the end | Right half of screen, Space or Page Down |
@@ -21,6 +23,8 @@ Select the projector icon in the library or **Present** in the reader. The app r
 | Scroll within a section | Wheel, trackpad, vertical touch or Up / Down arrows |
 | Jump directly between sections | Left / Right arrows, horizontal swipe or section buttons |
 | Choose another hymn | N or advance past the last section |
+| Start the current hymn again from Next hymn or search | Restart hymn or Page Up |
+| Leave presentation | × in the upper right |
 | Change text size, theme or full screen | + / −, T or F |
 
 ## Screenshots

@@ -8,7 +8,6 @@ import {
   IconMaximize,
   IconMinimize,
   IconPlayerSkipForward,
-  IconX,
 } from '@tabler/icons-react';
 import { Section } from './sections';
 import { useControls } from './useControls';
@@ -19,7 +18,6 @@ type Props = {
   index: number;
   go: (index: number) => void;
   choose: () => void;
-  onLeave: () => void;
   onSettings: () => void;
   fullscreen: boolean;
   toggleFullscreen: () => void;
@@ -31,7 +29,6 @@ export default function Controls({
   index,
   go,
   choose,
-  onLeave,
   onSettings,
   fullscreen,
   toggleFullscreen,
@@ -75,14 +72,6 @@ export default function Controls({
       >
         <button
           type="button"
-          aria-label="Leave presentation"
-          title="Leave presentation"
-          onClick={onLeave}
-        >
-          <IconX />
-        </button>
-        <button
-          type="button"
           aria-label="Previous section"
           title="Previous section (←)"
           disabled={!index}
@@ -113,22 +102,24 @@ export default function Controls({
         >
           <IconChevronRight />
         </button>
-        <button type="button" aria-label="Next hymn" title="Next hymn (N)" onClick={choose}>
-          <IconPlayerSkipForward />
-        </button>
-        <button type="button" aria-label="Settings" title="Settings" onClick={onSettings}>
-          <IconAdjustments />
-        </button>
-        {canFullscreen && (
-          <button
-            type="button"
-            aria-label={fullLabel}
-            title={`${fullLabel} (F)`}
-            onClick={toggleFullscreen}
-          >
-            {fullscreen ? <IconMinimize /> : <IconMaximize />}
+        <div className={styles.tools}>
+          <button type="button" aria-label="Next hymn" title="Next hymn (N)" onClick={choose}>
+            <IconPlayerSkipForward />
           </button>
-        )}
+          <button type="button" aria-label="Settings" title="Settings" onClick={onSettings}>
+            <IconAdjustments />
+          </button>
+          {canFullscreen && (
+            <button
+              type="button"
+              aria-label={fullLabel}
+              title={`${fullLabel} (F)`}
+              onClick={toggleFullscreen}
+            >
+              {fullscreen ? <IconMinimize /> : <IconMaximize />}
+            </button>
+          )}
+        </div>
       </div>
     </>
   );
