@@ -36,6 +36,28 @@ describe('Library routes', () => {
     expect(screen.getByRole('list')).toBeInTheDocument();
     expect(screen.getByText('5 hymns')).toBeInTheDocument();
   });
+  it('keeps the library frame in place and only replaces the page on navigation', async () => {
+    const user = userEvent.setup();
+    renderApp('/songs/index');
+    const header = screen.getByRole('banner');
+    const index = screen.getByRole('main');
+    const frame = index.parentElement;
+
+    await user.keyboard('2');
+    expect(screen.getByRole('main')).toBe(index);
+    await user.keyboard('{Enter}');
+    const reader = screen.getByRole('main');
+    expect(reader).not.toBe(index);
+    expect(reader.parentElement).toBe(frame);
+    await user.click(screen.getByRole('link', { name: 'Next hymn' }));
+    expect(screen.getByRole('main')).not.toBe(reader);
+    expect(screen.getByRole('main').parentElement).toBe(frame);
+    await user.click(screen.getByRole('button', { name: 'Hymns' }));
+    expect(screen.getByRole('searchbox')).toHaveValue('2');
+    await user.click(screen.getByRole('link', { name: 'Favourites' }));
+    expect(screen.getByRole('main').parentElement).toBe(frame);
+    expect(screen.getByRole('banner')).toBe(header);
+  });
   it('supports old search links and returns to the same results from the reader', async () => {
     const user = userEvent.setup();
     renderApp('/search?query=2');

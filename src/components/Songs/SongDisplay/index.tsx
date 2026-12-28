@@ -46,11 +46,11 @@ export default function SongDisplay({ onPresent }: { onPresent: (song: Song) => 
   if (!song) return <Navigate to="/songs/index" replace />;
 
   return (
-    <main className="scroller" key={song.number}>
+    <main key={song.number}>
       <Helmet>
         <title>{`Hymns for All Times | ${song.title}`}</title>
       </Helmet>
-      <article className={styles.reading}>
+      <article className={`scroller ${styles.reading}`}>
         <div className={styles.toolbar}>
           <button type="button" onClick={back}>
             <IconArrowLeft />

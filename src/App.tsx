@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { Navigate, Route, Routes, useLocation, useMatch, useNavigate } from 'react-router';
+import { Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { useFullscreenElement, useWindowEvent } from '@mantine/hooks';
 import Header from '@/components/Header';
 import Presentation from '@/components/Presentation';
@@ -8,6 +8,17 @@ import { usePreferences } from '@/components/Settings/usePreferences';
 import SongDisplay from '@/components/Songs/SongDisplay';
 import SongList from '@/components/Songs/SongList';
 import Home from '@/pages/Home';
+
+function LibraryLayout({ onSettings }: { onSettings: () => void }) {
+  return (
+    <>
+      <Header onSettings={onSettings} />
+      <div className="book">
+        <Outlet />
+      </div>
+    </>
+  );
+}
 
 export default function App() {
   const preferences = usePreferences();
@@ -53,8 +64,6 @@ export default function App() {
 
   const openSettings = () => setSettingsOpen(true);
   const list = <SongList key={location.pathname} onPresent={present} scroll={listScroll} />;
-  const homeMatch = useMatch('/home');
-  const isHome = location.pathname === '/' || !!homeMatch;
   const home = (
     <Home
       dark={preferences.libraryDark}
@@ -75,17 +84,18 @@ export default function App() {
   return (
     <div className="hymnal" ref={ref} style={preferences.style} data-theme={theme}>
       <div className="library" inert={!!presenting} aria-hidden={!!presenting}>
-        {!isHome && <Header onSettings={openSettings} />}
         <Routes>
           <Route path="/" element={home} />
           <Route path="/home" element={home} />
-          <Route path="/songs" element={list} />
-          <Route path="/songs/index" element={list} />
-          <Route path="/songs/favourites" element={list} />
+          <Route element={<LibraryLayout onSettings={openSettings} />}>
+            <Route path="/songs" element={list} />
+            <Route path="/songs/index" element={list} />
+            <Route path="/songs/favourites" element={list} />
+            <Route path="/search/*" element={list} />
+            <Route path="/song/:songID" element={reader} />
+            <Route path="/songs/:songID" element={reader} />
+          </Route>
           <Route path="/favourites/*" element={<Navigate to="/songs/favourites" replace />} />
-          <Route path="/search/*" element={list} />
-          <Route path="/song/:songID" element={reader} />
-          <Route path="/songs/:songID" element={reader} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>

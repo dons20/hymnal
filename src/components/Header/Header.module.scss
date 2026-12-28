@@ -5,8 +5,8 @@
   > nav {
     display: flex;
     align-items: center;
-    width: min(100%, 1160px);
-    padding: 12px 4%;
+    width: var(--book-width);
+    padding: 12px var(--inset);
     margin: auto;
     gap: 8px;
   }

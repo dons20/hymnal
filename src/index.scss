@@ -192,12 +192,47 @@ body,
   }
 }
 .library {
+  --book-width: min(100%, 880px);
+  --inset: min(4cqw, 52px);
   background: var(--canvas);
   display: flex;
   flex-direction: column;
   height: 100%;
   &[inert] {
     visibility: hidden;
+  }
+}
+.book {
+  flex: 1;
+  min-height: 0;
+  width: var(--book-width);
+  margin-inline: auto;
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+  overflow: clip;
+  > main {
+    height: 100%;
+  }
+  // Classic scrollbars take up space even when switching to a shorter hymn.
+  .scroller {
+    scrollbar-gutter: stable;
+  }
+}
+
+// Only the page changes on navigation. The frame, header and projector stay still.
+@media (prefers-reduced-motion: no-preference) {
+  .library > main,
+  .book > main {
+    animation: enter-page 220ms cubic-bezier(0.2, 0.75, 0.3, 1);
+  }
+  .book > main {
+    --entry-offset: 8px;
+  }
+}
+@keyframes enter-page {
+  from {
+    opacity: 0.15;
+    transform: translateY(var(--entry-offset, 0));
   }
 }
 .hymnal .scroller {

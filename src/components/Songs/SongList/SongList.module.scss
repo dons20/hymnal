@@ -1,17 +1,11 @@
 .sheet {
   display: flex;
   flex-direction: column;
-  min-height: 0;
-  flex: 1;
-  width: min(100%, 880px);
-  --inset: min(4cqw, 52px);
-  padding-inline: var(--inset);
-  margin-inline: auto;
-  background: var(--sheet);
-  box-shadow: var(--shadow, none);
+  > ul {
+    padding-inline: var(--inset);
+  }
 }
 .searchArea {
-  margin-inline: calc(-1 * var(--inset));
   padding: clamp(14px, 4cqh, 42px) var(--inset) 0;
   background: var(--band);
   :global([data-theme='light']) & {
