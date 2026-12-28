@@ -1,16 +1,19 @@
 import styles from './Results.module.scss';
 import { IconHeart } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
+import { favouriteKeys } from '@/data/catalogue';
 import { saveFavourite } from '@/helpers';
 import { useMainContext } from '@/utils/context';
 
-export default function Favourite({ number }: { number: number }) {
+export default function Favourite({ song }: { song: Song }) {
   const { favourites, setFavourites } = useMainContext();
-  const index = number - 1;
-  const saved = favourites.includes(index);
+  const keys = favouriteKeys(song);
+  const index = keys[0];
+  const saved = keys.some((key) => favourites.includes(key));
   async function toggle() {
     try {
-      await saveFavourite(index, !saved);
+      if (saved) await Promise.all(keys.map((key) => saveFavourite(key, false)));
+      else await saveFavourite(index, true);
     } catch {
       notifications.show({
         id: 'favourite-storage',
@@ -20,7 +23,7 @@ export default function Favourite({ number }: { number: number }) {
     }
     setFavourites((current) =>
       saved
-        ? current.filter((i) => i !== index)
+        ? current.filter((i) => !keys.includes(i))
         : current.includes(index)
           ? current
           : [...current, index]
@@ -30,7 +33,7 @@ export default function Favourite({ number }: { number: number }) {
     <button
       type="button"
       className={styles.heart}
-      aria-label={`Favourite hymn ${number}`}
+      aria-label={`Favourite hymn ${song.number}`}
       aria-pressed={saved}
       title={saved ? 'Remove from favourites' : 'Add to favourites'}
       onClick={toggle}

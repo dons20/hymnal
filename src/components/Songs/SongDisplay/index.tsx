@@ -40,6 +40,8 @@ export default function SongDisplay({ onPresent }: { onPresent: (song: Song) => 
   });
 
   if (!song) return <Navigate to="/songs/index" replace />;
+  const alternate = song.alsoNumbered ?? song.aliasOf;
+  const details = [song.author, alternate && `Also hymn ${alternate}`].filter(Boolean).join(' · ');
 
   return (
     <main key={song.number}>
@@ -52,7 +54,7 @@ export default function SongDisplay({ onPresent }: { onPresent: (song: Song) => 
             <IconArrowLeft />
             {state?.backLabel ?? (state?.saved ? 'Favourites' : 'Hymns')}
           </button>
-          <Favourite number={song.number} />
+          <Favourite song={song} />
           <button type="button" className="primary" onClick={() => onPresent(song)}>
             <PresentIcon />
             Present
@@ -62,7 +64,7 @@ export default function SongDisplay({ onPresent }: { onPresent: (song: Song) => 
           <strong>{song.number}</strong>
           <div>
             <h1>{song.title}</h1>
-            {song.author && <p>{song.author}</p>}
+            {details && <p>{details}</p>}
           </div>
         </div>
         {song.verse.map((verse, i) => (

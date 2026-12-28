@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { favouriteKeys } from '@/data/catalogue';
 import { useMainContext } from '@/utils/context';
 
 export const numeric = (input: string) => /^\d+$/.test(input.trim());
@@ -47,7 +48,8 @@ export function search(
   if (!term && query.trim()) return results;
 
   for (const { song, title, lines } of index) {
-    if (favourites && !favourites.includes(song.number - 1)) continue;
+    if (song.aliasOf && number === null) continue;
+    if (favourites && !favouriteKeys(song).some((key) => favourites.includes(key))) continue;
     if (letter && !title.startsWith(letter)) continue;
     if (range && Math.floor((song.number - 1) / 100) !== Number(range)) continue;
 

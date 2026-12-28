@@ -37,11 +37,13 @@ function ResultRow({
   backLabel: string;
 }) {
   const label = `Present hymn ${song.number}`;
+  const alternate = song.alsoNumbered ?? song.aliasOf;
   const content = (
     <>
       <b>{song.number}</b>
       <span>
         {highlight(song.title, query)}
+        {alternate && <small>Also hymn {alternate}</small>}
         {line && <small>{highlight(line, query)}</small>}
       </span>
     </>
@@ -69,7 +71,7 @@ function ResultRow({
           </button>
         </>
       )}
-      <Favourite number={song.number} />
+      <Favourite song={song} />
     </li>
   );
 }

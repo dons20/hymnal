@@ -1,5 +1,5 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.2",
   "songs": [
     {
       "number": 1,
@@ -5141,6 +5141,7 @@
     },
     {
       "number": 444,
+      "alsoNumbered": 449,
       "title": "Just when I need Him most",
       "verse": [
         "Just when I need Him, Jesus is near,\nJust when I falter, just when I fear;\nReady to help me, ready to cheer,\nJust when I need Him most.",
@@ -5149,7 +5150,7 @@
         "Just when I need Him, He is my all,\nAnswering when upon Him I call;\nTenderly watching lest I should fall,\nJust when I need Him most."
       ],
       "chorus": "Just when I need Him most,\nJust when I need Him most,\nJesus is near to comfort and cheer,\nJust when I need Him most.",
-      "author": ""
+      "author": "William C. Poole"
     },
     {
       "number": 445,
@@ -5191,18 +5192,6 @@
         "I shall see the King, all my tributes bring,\nAnd shall look upon His face;\nThen my song shall be how He ransomed me\nAnd has kept me by His grace."
       ],
       "chorus": "In His glory, I shall see the King,\nAnd forever endless praises sing;\n'Twas on Calvary Jesus died for me;\nI shall see the King some day.",
-      "author": "William C. Poole"
-    },
-    {
-      "number": 449,
-      "title": "Just when I need Him",
-      "verse": [
-        "Just when I need Him, Jesus is near,\nJust when I falter, just when I fear;\nReady to help me, ready to cheer,\nJust when I need Him most.",
-        "Just when I need Him, Jesus is true,\nNever forsaking, all the way through;\nGiving for burdens pleasures anew,\nJust when I need Him most.",
-        "Just when I need Him, Jesus is strong,\nBearing my burdens all the day long;\nFor all my sorrow giving a song,\nJust when I need Him most.",
-        "Just when I need Him, He is my all,\nAnswering when upon Him I call;\nTenderly watching lest I should fall,\nJust when I need Him most."
-      ],
-      "chorus": "Just when I need Him most,\nJust when I need Him most,\nJesus is near to comfort and cheer,\nJust when I need Him most.",
       "author": "William C. Poole"
     },
     {

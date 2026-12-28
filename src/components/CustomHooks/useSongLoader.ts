@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import localForage from 'localforage';
+import { numberedSongs } from '@/data/catalogue';
 import { favouritesStore, SongsDB } from '@/helpers';
 import hymns from '@/static/hymns.json';
 import setDebug from '@/utils/logger';
@@ -27,7 +28,8 @@ function createContentHash(data: SongsDB): string {
  * Local-first song loader - uses only the bundled hymns.json file
  */
 function useSongLoader() {
-  const [songs, setSongs] = useState<Song[]>([]);
+  const [entries, setEntries] = useState<Song[]>([]);
+  const songs = useMemo(() => numberedSongs(entries), [entries]);
   const [favourites, setFavourites] = useState<number[]>([]);
   const [ready, setReady] = useState(false);
 
@@ -37,7 +39,7 @@ function useSongLoader() {
   async function loadSongs() {
     if (!localForage.config) {
       // If no storage available, just use the hymns directly
-      setSongs(hymns.songs);
+      setEntries(hymns.songs);
       return;
     }
 
@@ -69,8 +71,7 @@ function useSongLoader() {
         });
 
         if (songStorage.length > 0) {
-          // IndexedDB iterates string keys in lexicographic order (1, 10, 100, ...).
-          setSongs(songStorage.sort((a, b) => a.number - b.number));
+          setEntries(songStorage);
           debug.log(
             `%c${songStorage.length} songs loaded from local storage (cached)`,
             'color: #10b981; font-size: medium;'
@@ -90,13 +91,13 @@ function useSongLoader() {
       await localSongs.clear();
 
       // Store new songs and hash
-      const storePromises = hymns.songs.map(async (song, index) =>
-        localSongs.setItem(`${index}`, song)
+      const storePromises = hymns.songs.map(async (song) =>
+        localSongs.setItem(`${song.number - 1}`, song)
       );
 
       await Promise.all([...storePromises, hashStore.setItem('value', currentHash)]);
 
-      setSongs(hymns.songs);
+      setEntries(hymns.songs);
       debug.log(
         `%c${hymns.songs.length} songs loaded and cached from bundled data`,
         'color: #10b981; font-size: medium;'
@@ -106,7 +107,7 @@ function useSongLoader() {
       if (error instanceof Error) debug.info(error.message);
 
       // Fallback to bundled data
-      setSongs(hymns.songs);
+      setEntries(hymns.songs);
     }
   }
 
