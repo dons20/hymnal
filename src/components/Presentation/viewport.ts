@@ -38,17 +38,24 @@ export function createViewport(pane: HTMLElement, paper: HTMLElement) {
     const offset = anchor ? (anchor.getBoundingClientRect().top - top) / lineHeight : 0;
     cancel();
     pane.scrollTop = 0;
-    const stage = pane.parentElement!;
-    const target =
-      (Math.max(21, Math.min(stage.clientWidth * 0.041, stage.clientHeight * 0.075)) * scale) / 100;
+    const { clientWidth: width, clientHeight: stageHeight } = pane.parentElement!;
+    const portrait = stageHeight >= width;
+    const size = portrait
+      ? Math.min(width * 0.054, stageHeight * 0.041)
+      : Math.min(width * 0.041, stageHeight * 0.075);
+    const target = (Math.max(21, size) * scale) / 100;
     // Navigation reuses the column. Resize, font and scale changes remeasure it.
     if (!reset || song !== measuredSong) {
-      column = measureHymn(pane, song, target);
+      column = measureHymn(pane, song, target, portrait);
       measuredSong = song;
     }
     paper.style.removeProperty('--slot');
-    if (paper.dataset.paired === 'true') fitPairs(paper, height, target);
-    else Object.assign(paper.style, column);
+    if (paper.dataset.paired === 'true') {
+      paper.style.width = column.width;
+      fitPairs(paper, height, target);
+    } else {
+      Object.assign(paper.style, column);
+    }
     lineHeight = parseFloat(getComputedStyle(paper).lineHeight);
     if (reset === 'bottom' || (!reset && end)) pane.scrollTop = limit();
     else if (anchor) {

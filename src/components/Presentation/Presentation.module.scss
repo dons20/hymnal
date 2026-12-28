@@ -92,21 +92,22 @@
   }
 }
 
-// On narrow screens keep the progress bar centred just under the title.
+// Give the indicator its own row even when the hymn title wraps.
 @container (max-width: 840px) {
   .stage .top {
-    display: flex;
+    --progress-gap: clamp(6px, 1cqh, 10px);
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: var(--top-height) auto;
+    row-gap: var(--progress-gap);
+    padding-bottom: var(--progress-gap);
   }
   .stage .song {
-    padding-bottom: 8px;
-    margin-right: 8px;
     font-size: 14px;
   }
   .progress {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 3px;
+    grid-area: 2 / 1 / 3 / -1;
+    justify-self: center;
     max-width: 56%;
   }
 }
@@ -188,6 +189,15 @@
   white-space: pre-line;
   text-wrap: balance;
 }
+@container (orientation: portrait) {
+  .line {
+    padding-left: 0;
+    text-indent: 0;
+    & + & {
+      margin-top: 0.32em;
+    }
+  }
+}
 .exchange {
   display: flex;
   flex-direction: column;
@@ -204,6 +214,9 @@
   align-items: baseline;
   & + & {
     margin-top: 0.2em;
+    @container (orientation: portrait) {
+      margin-top: 0.45em;
+    }
   }
   > span {
     padding-right: 0.4em;

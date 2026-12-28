@@ -110,13 +110,29 @@ async function capture(browser, mobile) {
   const bar = await progress.boundingBox();
   assert.ok(title.x < page.viewportSize().width * 0.2 && title.y < exit.y + exit.height);
   assert.ok(title.x + title.width < exit.x);
-  assert.ok(title.x + title.width <= bar.x || title.y + title.height <= bar.y);
+  if (mobile) assert.ok(bar.y >= Math.max(title.y + title.height, exit.y + exit.height) + 6);
+  else assert.ok(title.x + title.width <= bar.x);
   assert.ok(exit.y < 32 && exit.x > page.viewportSize().width * 0.8);
   assert.equal(await progress.getAttribute('aria-valuenow'), '1');
+
+  // Measure every visible row, including wrapped words.
+  const rowStarts = () =>
+    page.locator('[data-line]').evaluateAll((lines) => {
+      const range = document.createRange();
+      return lines.flatMap((line) => {
+        range.selectNodeContents(line);
+        return Array.from(range.getClientRects(), (rect) => rect.x);
+      });
+    });
+  const verse = await rowStarts();
   await shot('verse');
   await page.keyboard.press('ArrowRight');
   await page.getByText('Chorus 1 of 3', { exact: true }).first().waitFor();
   assert.equal(await progress.getAttribute('aria-valuenow'), '2');
+  if (mobile) {
+    const starts = [...verse, ...(await rowStarts())];
+    assert.ok(Math.max(...starts) - Math.min(...starts) < 1, 'Portrait lyric rows moved');
+  }
   await shot('chorus');
   await activate(button('Show presentation controls'));
   await shot('controls');
