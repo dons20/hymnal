@@ -1,0 +1,402 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  outline: none;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  cursor: pointer;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  &[data-still='true'] {
+    cursor: none;
+  }
+  &[inert] {
+    visibility: hidden;
+  }
+}
+
+.top {
+  --top-height: clamp(44px, 5.5cqh, 72px);
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--top-height);
+  padding-inline: max(6px, 2cqw);
+}
+.actions {
+  display: flex;
+  margin-left: auto;
+  gap: 4px;
+  button {
+    color: var(--sub);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    &:hover {
+      color: var(--ink);
+    }
+  }
+}
+.stage .top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: 1.5cqw;
+}
+.song {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  min-width: 0;
+  padding-left: 1cqw;
+  color: var(--sub);
+  // Leave room for two lines without taking height from the lyrics.
+  font-size: clamp(15px, 1.5cqw, var(--top-height) / 2.5);
+  line-height: 1.2;
+  strong {
+    font: 700 1.4em/1 var(--header-font);
+    color: var(--ink);
+  }
+  span {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-wrap: balance;
+  }
+}
+.progress {
+  display: flex;
+  gap: clamp(3px, 0.4cqw, 8px);
+  width: max-content;
+  max-width: 28cqw;
+  pointer-events: none;
+  span {
+    width: clamp(25px, 3.2cqw, 64px);
+    height: clamp(4px, 0.55cqh, 7px);
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--sub) 24%, var(--bg));
+    &[data-filled='true'] {
+      background: var(--blue);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color 180ms ease-out;
+    }
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background: GrayText;
+      &[data-filled='true'] {
+        background: Highlight;
+      }
+    }
+  }
+}
+
+// Give the indicator its own row even when the hymn title wraps.
+@container (max-width: 840px) {
+  .stage .top {
+    --progress-gap: clamp(6px, 1cqh, 10px);
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: var(--top-height) auto;
+    row-gap: var(--progress-gap);
+    padding-bottom: var(--progress-gap);
+  }
+  .stage .song {
+    font-size: 14px;
+  }
+  .progress {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-self: center;
+    max-width: 56%;
+  }
+}
+
+// The scroll pane and live region persist while their contents change.
+// Removing the animation while choosing a hymn lets it replay on return.
+.stage:not([inert]) {
+  .section,
+  .song {
+    animation: var(--projection-fade, none);
+  }
+}
+.stage ~ dialog[open],
+.stage ~ dialog[open]::backdrop {
+  animation: var(--projection-fade, none);
+}
+
+.pane {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  position: relative;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  outline: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  &[data-above='true'] {
+    mask-image: linear-gradient(transparent, #000 6%);
+  }
+  &[data-below='true'] {
+    mask-image: linear-gradient(#000 94%, transparent);
+  }
+  &[data-above='true'][data-below='true'] {
+    mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
+  }
+}
+.position {
+  position: absolute;
+  grid-row: 2/3;
+  inset: 1% 1.15% 1% auto;
+  pointer-events: none;
+  width: clamp(4px, 0.62cqw, 11px);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--sub) 30%, var(--bg));
+  span {
+    position: absolute;
+    inset-inline: 0;
+    border-radius: inherit;
+    background: var(--blue);
+  }
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background: GrayText;
+    span {
+      background: Highlight;
+    }
+  }
+}
+.paper {
+  font: var(--weight) 32px/1.34 var(--reading);
+  width: 94%;
+  margin: auto;
+  letter-spacing: 0.001em;
+  overflow-wrap: anywhere;
+  &:not([data-paired='true']) {
+    padding-left: var(--voice-gutter, 0px);
+  }
+}
+.measure {
+  position: absolute;
+  visibility: hidden;
+  inset: 0 auto auto 0;
+}
+.line {
+  padding-left: 0.8em;
+  text-indent: -0.8em;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+@container (orientation: portrait) {
+  .line {
+    padding-left: 0;
+    text-indent: 0;
+    & + & {
+      margin-top: 0.32em;
+    }
+  }
+}
+.exchange {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--slot, 0px);
+  padding: 0.42em 0;
+  & + & {
+    border-top: clamp(1px, 0.15cqw, 4px) solid color-mix(in srgb, var(--sub) 48%, transparent);
+  }
+}
+.part {
+  display: grid;
+  grid-template-columns: var(--voice-gutter) minmax(0, 1fr);
+  align-items: baseline;
+  & + & {
+    margin-top: 0.2em;
+    @container (orientation: portrait) {
+      margin-top: 0.45em;
+    }
+  }
+  > span {
+    padding-right: 0.4em;
+    font-size: 0.79em;
+    font-weight: 700;
+    text-align: center;
+    color: var(--blue);
+  }
+  &[data-answer='true'] {
+    .line {
+      color: color-mix(in srgb, var(--ink) 78%, var(--answer));
+    }
+    > span {
+      color: var(--answer);
+    }
+  }
+}
+.metadata {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 0 4%;
+  font-size: clamp(15px, 1.7cqw, 32px);
+  color: var(--sub);
+  gap: 0.65em;
+  height: clamp(40px, 7.8cqh, 100px);
+  line-height: 1.2;
+  .cue {
+    color: var(--blue);
+    padding: 0;
+    min-width: 30px;
+    min-height: 30px;
+    svg {
+      width: 1.4em;
+      height: 1.4em;
+    }
+  }
+}
+.caption {
+  font-weight: 500;
+}
+
+.dock,
+.reveal {
+  grid-area: 4/1;
+  &[inert] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0.18s;
+  }
+}
+.stage .reveal {
+  min-height: 0;
+  background: transparent;
+  color: var(--sub);
+  span {
+    border-radius: 40px;
+    background: color-mix(in srgb, var(--sub) 14%, transparent);
+    padding: 1px 16px;
+  }
+  &:hover span,
+  &:focus-visible span {
+    background: var(--stroke);
+    color: var(--ink);
+  }
+}
+.dock {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  background: color-mix(in srgb, var(--hover) 74%, var(--bg));
+  height: clamp(48px, 7.5cqh, 80px);
+  padding: 0 2%;
+  gap: 6px;
+  cursor: default;
+  button {
+    color: var(--sub);
+    font-size: 18px;
+    &:hover:not(:disabled) {
+      color: var(--ink);
+      background: var(--stroke);
+    }
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+  // Balance the controls on the right while there is room for centred tabs.
+  &::before {
+    content: '';
+    flex: 1 1 0;
+  }
+  .tools {
+    display: flex;
+    flex: 1 1 0;
+    justify-content: end;
+    gap: inherit;
+  }
+}
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  button[data-chorus='true']:not([aria-current]) {
+    color: var(--blue);
+    font-size: 16px;
+  }
+  button[aria-current],
+  button[aria-current]:hover:not(:disabled) {
+    color: var(--bg);
+    background: var(--ink);
+    &:focus-visible {
+      outline-color: var(--bg);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .dock {
+    gap: 2px;
+    button {
+      min-width: 36px;
+      min-height: 38px;
+      padding: 4px;
+    }
+  }
+}
+@media (max-width: 580px) {
+  .metadata {
+    font-size: 13px;
+    gap: 6px;
+    height: 46px;
+  }
+}
+@media (max-width: 580px) and (min-height: 421px) {
+  .dock {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: 37px 42px;
+    height: 82px;
+    column-gap: 4px;
+    padding: 0 9px;
+    &::before {
+      display: none;
+    }
+    > button,
+    .tools button {
+      width: 38px;
+      font-size: 16px;
+    }
+    > nav + button {
+      justify-self: start;
+    }
+  }
+  .tabs {
+    grid-column: 1/-1;
+    grid-row: 1;
+    gap: 0;
+    justify-content: safe center;
+    button {
+      flex: 0 0 34px;
+      min-width: 32px;
+      min-height: 32px;
+      font-size: 16px;
+    }
+  }
+}
+@container (max-height:420px) {
+  .metadata {
+    height: 34px;
+  }
+  .dock {
+    height: 43px;
+  }
+}

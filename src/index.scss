@@ -1,82 +1,345 @@
+@use 'backgrounds';
+
 :root {
-  --header-font: 'PT Sans', sans-serif;
-  --body-font: 'Noto Sans', sans-serif;
-
-  /* Map your custom tokens to Mantine theme variables */
-  --primary-color: var(--mantine-primary-color-6);
-  --accent-color: var(--mantine-primary-color-7);
-  --dim-color: var(--mantine-color-dimmed);
-  --dark-neutral-color: var(--mantine-color-dark-5);
-  --background-color: var(--mantine-color-body);
-  --background-color-alt: var(--mantine-color-gray-0);
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  font-family:
-    var(--body-font),
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    'Roboto',
-    'Oxygen',
-    'Ubuntu',
-    'Cantarell',
-    'Fira Sans',
-    'Droid Sans',
-    'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: var(--background-color);
-  color: var(--mantine-color-text);
+  --body-font: 'Atkinson Hyperlegible Next Variable', sans-serif;
+  --header-font: 'Besley Variable', serif;
 }
 
 html,
 body,
 #root {
-  height: auto;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
+  height: 100%;
+  margin: 0;
 }
 
-#root [role='list'] {
-  // Webkit scrollbar styles (Chrome, Safari, Edge)
-  &::-webkit-scrollbar {
-    width: 2px;
+.hymnal {
+  --bg: #fff;
+  --ink: #10274a;
+  --sub: #4d6382;
+  --blue: #114fa7;
+  --stroke: #d6dfeb;
+  --edge: #6d7f97;
+  --hover: #eaf2ff;
+  --heart: #b12c56;
+  --heart-bg: #ffedf2;
+  --hot: #fff;
+  --answer: #954313;
+  --canvas: #e8eef6;
+  --sheet: #fff;
+  --page: #fff;
+  --raised: #f8fafd;
+  --field: #f0f4fa;
+  --accent: #895718;
+  --refrain: #fff5e4;
+  --mark-bg: #ffedc8;
+  --mark: #674311;
+  --shadow: 0 4px 32px #16386412;
+  --band: #f2f6fb;
+  --row-hover: #edf4ff;
+  --title: var(--ink);
+  --lyrics: var(--ink);
+  --scrollbar: var(--edge);
+  --faint: var(--sub);
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--bg);
+  font: 400 18px/1.4 var(--body-font);
+  height: 100%;
+  height: 100dvh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: size;
+
+  &[data-theme='night'],
+  &[data-theme='projection'] :is(dialog, .panel) {
+    --bg: #141416;
+    --canvas: var(--bg);
+    --band: var(--sheet);
+    --row-hover: var(--raised);
+    --sheet: #1d1d20;
+    --page: #202023;
+    --raised: #27272b;
+    --field: #303035;
+    --ink: #f4f1ea;
+    --title: #fffaf1;
+    --lyrics: #e8e6e2;
+    --sub: #b6b4b5;
+    --blue: #8dbdff;
+    --hot: #102644;
+    --faint: #a6a5aa;
+    --stroke: #3b3b3f;
+    --edge: #828288;
+    --hover: #343439;
+    --heart: #ff8fa5;
+    --heart-bg: #402932;
+    --accent: #eac182;
+    --scrollbar: #787880;
+    --shadow: 0 0 32px #0002;
+    --refrain: #2b2825;
+    --mark-bg: #483923;
+    --mark: #ffe0a6;
+    color-scheme: dark;
   }
 
-  &::-webkit-scrollbar-track {
+  &[data-theme='projection'] {
+    --bg: #0a2147;
+    --raised: var(--bg);
+    --field: var(--bg);
+    --accent: #ffd995;
+    --mark-bg: #483923;
+    --mark: #ffe0a6;
+    --ink: #fff;
+    --sub: #c0d3f1;
+    --blue: #a9d3ff;
+    --stroke: #385781;
+    --edge: #7999bd;
+    --hover: #193969;
+    --heart: #ff98ae;
+    --heart-bg: #472849;
+    --hot: #092045;
+    --answer: #ffd995;
+    color-scheme: dark;
+  }
+
+  &:fullscreen {
+    height: 100%;
+    width: 100%;
+  }
+  [hidden] {
+    display: none !important;
+  }
+
+  :where(button, input, select, a) {
+    font: inherit;
+    color: inherit;
     background: transparent;
+    border: none;
+    min-width: 0;
   }
 
-  &::-webkit-scrollbar-thumb {
-    background-color: light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-4));
-    border-radius: 1px;
+  :where(button, select, summary) {
+    cursor: pointer;
+  }
+  :where(button, a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 8px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 7px;
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-decoration: none;
+  }
+  :where(button:disabled) {
+    opacity: 0.4;
+    cursor: default;
+  }
+  :where(button:hover:not(:disabled), a:hover) {
+    background: var(--hover);
+  }
+  :where(button, a, input, select, summary):focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: -2px;
+  }
+  svg {
+    width: 21px;
+    height: 21px;
+    flex: none;
+    stroke-width: 1.85;
+    display: block;
+  }
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+  h1,
+  h2 {
+    font-family: var(--header-font);
+    letter-spacing: -0.025em;
+    line-height: 1.24;
+  }
+  h2 {
+    font-size: 25px;
   }
 
-  &::-webkit-scrollbar-thumb:hover {
-    background-color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-dark-3));
+  .primary,
+  .outline {
+    padding-inline: 16px;
   }
+  .primary {
+    color: var(--hot);
+    background: var(--blue);
+    &:hover:not(:disabled) {
+      filter: brightness(0.92);
+    }
+    &:focus-visible {
+      outline-color: var(--hot);
+      outline-offset: -5px;
+    }
+  }
+  .outline {
+    border: 1px solid var(--edge);
+    color: var(--blue);
+    background: var(--field);
+    &:hover {
+      background: var(--hover);
+    }
+  }
+}
+// On narrow screens leave the full title and navigation their space.
+@container (max-width: 359px) {
+  header .themeToggle {
+    display: none;
+  }
+}
+.library {
+  --book-width: min(100%, 880px);
+  --inset: min(4cqw, 52px);
+  isolation: isolate;
+  position: relative;
+  background: var(--canvas);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  &[inert] {
+    visibility: hidden;
+  }
+}
+.book {
+  flex: 1;
+  min-height: 0;
+  width: var(--book-width);
+  margin-inline: auto;
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+  overflow: clip;
+  > main {
+    height: 100%;
+  }
+  // Classic scrollbars take up space even when switching to a shorter hymn.
+  .scroller {
+    scrollbar-gutter: stable;
+  }
+}
 
-  // Firefox scrollbar styles
+@media (prefers-reduced-motion: no-preference) {
+  // Only the library page moves. Keep the frame and header in place.
+  .library > main,
+  .book > main {
+    animation: enter-page 220ms cubic-bezier(0.2, 0.75, 0.3, 1);
+  }
+  .book > main {
+    --entry-offset: 8px;
+  }
+  // Projected text stays anchored and is visible from the first frame.
+  .hymnal {
+    --projection-fade: enter-projection 180ms ease-out;
+  }
+}
+@keyframes enter-page {
+  from {
+    opacity: 0.15;
+    transform: translateY(var(--entry-offset, 0));
+  }
+}
+@keyframes enter-projection {
+  from {
+    opacity: 0.35;
+  }
+}
+.hymnal .scroller {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-4)) transparent;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+.hymnal .actions,
+.dialogHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hymnal .actions {
+  margin-top: 20px;
+  color: var(--blue);
+}
+.hymnal dialog {
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  width: min(400px, 94%);
+  max-height: 94%;
+  padding: 22px;
+  margin: auto;
+  overflow: auto;
+  box-shadow: 0 12px 44px #00153129;
+  &::backdrop {
+    background: #02132a88;
+  }
+  label {
+    display: block;
+    margin-top: 14px;
+    font-size: 16px;
+  }
+  select {
+    display: block;
+    border: 1px solid var(--edge);
+    border-radius: 9px;
+    background: var(--field);
+    font-size: 17px;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px;
+  }
+}
+.hymnal:is([data-theme='night'], [data-theme='projection']) dialog {
+  border-color: #515157;
+  box-shadow: 0 16px 48px #0006;
+  &::backdrop {
+    background: #09090bb0;
+  }
+}
+.hymnal .dialogHeading {
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--stroke);
+  h2 {
+    color: var(--title);
+  }
+}
+.hymnal[data-theme='projection'] dialog {
+  border-top: 3px solid var(--accent);
+  &::backdrop {
+    background: #020c2099;
+  }
+}
+.hymnal .panel {
+  color: var(--ink);
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+}
+// Toast notifications must never cover projected lyrics.
+body:has(.library[inert]) .mantine-Notifications-root {
+  display: none;
 }
 
-/* Dark scheme scrollbar (white-ish thumb) */
-html[data-mantine-color-scheme='dark'] ::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.35);
-}
-html[data-mantine-color-scheme='dark'] ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.5);
-}
-
-/* Light scheme scrollbar (black-ish thumb) */
-html[data-mantine-color-scheme='light'] ::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.35);
-}
-html[data-mantine-color-scheme='light'] ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(0, 0, 0, 0.25);
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

@@ -1,0 +1,292 @@
+.home {
+  --title: #0d4d9d;
+  --subtitle: #234973;
+  --note: #133559;
+  --field: #ffffffad;
+  --edge: #376995;
+  --browse-hover: #073b85;
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb, #90caf9);
+  :global([data-theme='night']) & {
+    --title: #fff;
+    --subtitle: #fff;
+    --note: #fff;
+    --field: #0a3873d9;
+    --edge: #c0dbf6;
+    --browse-hover: #e2f2ff;
+    background: linear-gradient(135deg, #0d47a1, #1565c0, #1976d2);
+    .favourites {
+      --heart-bg: #082f63;
+    }
+    .utilities,
+    .content nav,
+    .search > div:first-child {
+      --blue: #fff;
+      --hot: #0d47a1;
+      --hover: #08356e;
+      --sub: #d5eaff;
+    }
+  }
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  color: var(--note);
+  svg {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: clamp(110px, 26cqh, 310px);
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.25;
+    opacity: 0.1;
+  }
+}
+.notes {
+  position: absolute;
+  inset: 0;
+  // Fade notes as they pass behind the title and search controls.
+  mask-image: radial-gradient(
+    ellipse min(90cqw, 670px) min(42cqh, 325px) at 50% 47%,
+    transparent 62%,
+    black
+  );
+  span {
+    position: absolute;
+    left: 0;
+    font:
+      clamp(22px, 3.5vw, 42px)/1 'Segoe UI Symbol',
+      'Apple Symbols',
+      'DejaVu Sans',
+      serif;
+    opacity: 0.28;
+    @media (prefers-reduced-motion: no-preference) {
+      animation-name: glide;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+  }
+}
+.home[data-searching='true'] .notes {
+  mask-image: linear-gradient(to right, black, transparent 22% 78%, black);
+}
+@keyframes glide {
+  from {
+    transform: translateX(100cqw);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+.utilities {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 16px 4%;
+  color: var(--blue);
+}
+.content {
+  margin: clamp(20px, calc(45cqh - 235px), 240px) auto 0;
+  padding: 0 4% 55px;
+  text-align: center;
+  h1 {
+    color: var(--title);
+    font-size: clamp(27px, 6.5vw, 68px);
+    letter-spacing: -0.04em;
+    text-shadow: 0 2px 4px #062c581c;
+  }
+  > p {
+    color: var(--subtitle);
+    font-size: clamp(17px, 1.8vw, 22px);
+    margin: 14px auto 34px;
+    text-wrap: balance;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    width: min(100%, 380px);
+    margin: 26px auto 0;
+    gap: clamp(8px, 2.8cqw, 14px);
+    a {
+      flex: 1 0 max-content;
+      max-width: 100%;
+      min-height: 48px;
+      padding-inline: 8px;
+      font-size: clamp(16px, 4.6cqw, 17px);
+      box-shadow: 0 2px 5px #062c5814;
+      &:focus-visible {
+        outline-offset: 3px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          background-color 160ms,
+          border-color 160ms,
+          color 160ms,
+          box-shadow 160ms,
+          transform 160ms ease-out;
+        &:is(:hover, :focus-visible):not(:active) {
+          transform: translateY(-2px);
+        }
+      }
+      &:is(:hover, :focus-visible):not(:active) {
+        box-shadow: 0 7px 16px -4px #062c5866;
+      }
+    }
+  }
+  .browse {
+    background: var(--blue);
+    color: var(--hot);
+    &:is(:hover, :focus-visible) {
+      background: var(--browse-hover);
+    }
+  }
+  .favourites {
+    color: var(--blue);
+    background: var(--field);
+    border: 1px solid var(--edge);
+    svg {
+      color: var(--heart);
+      fill: transparent;
+      @media (prefers-reduced-motion: no-preference) {
+        transition: fill 160ms;
+      }
+    }
+    &:is(:hover, :focus-visible) {
+      background: var(--heart-bg);
+      color: var(--heart);
+      border-color: currentColor;
+      svg {
+        fill: currentColor;
+      }
+    }
+  }
+}
+.emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  color: var(--title);
+  svg {
+    width: 48px;
+    height: 48px;
+    stroke-width: 1.5;
+  }
+  &::before,
+  &::after {
+    content: '';
+    height: 1px;
+    width: 58px;
+    background: currentColor;
+    opacity: 0.52;
+  }
+}
+.search {
+  width: min(100%, 640px);
+  margin-inline: auto;
+  > div:first-child {
+    height: 60px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px #15345d1a;
+    &:focus-within {
+      box-shadow: 0 0 0 2px var(--blue);
+    }
+  }
+}
+.matches {
+  background: var(--sheet);
+  margin-top: 8px;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  padding: 0 12px;
+  box-shadow: 0 10px 28px #0d254a14;
+  ul {
+    padding-bottom: 0;
+    border: 0;
+  }
+  li:last-child {
+    border: 0;
+  }
+  > a {
+    color: var(--blue);
+    width: 100%;
+    border-top: 1px solid var(--stroke);
+    border-radius: 0;
+  }
+}
+@media (max-width: 600px) {
+  .notes {
+    mask-image: linear-gradient(black 9%, transparent 21% 66%, black 76%);
+  }
+  .home[data-searching='true'] .notes {
+    visibility: hidden;
+  }
+  .content h1 {
+    font-size: clamp(27px, 8.6vw, 45px);
+  }
+  .content > p {
+    max-width: 330px;
+    margin-block: 14px 26px;
+  }
+  .utilities {
+    padding-block: 10px;
+  }
+  .search > div:first-child {
+    height: 54px;
+  }
+  .matches {
+    padding: 0 6px;
+  }
+  .home[data-searching='true'] .content {
+    margin-top: 6px;
+    padding-bottom: 16px;
+    .emblem,
+    > p {
+      display: none;
+    }
+    h1 {
+      font-size: clamp(24px, 7vw, 32px);
+      margin-bottom: 18px;
+    }
+    nav {
+      margin-top: 16px;
+    }
+  }
+}
+@container (min-width:601px) and (max-height:850px) {
+  .home[data-searching='true'] .content {
+    margin-top: 0;
+    padding-bottom: 16px;
+    .emblem {
+      display: none;
+    }
+  }
+}
+@container (max-height:560px) {
+  .content {
+    margin-top: 0;
+    padding-bottom: 22px;
+  }
+  .utilities {
+    padding-block: 4px;
+  }
+  .content > p {
+    margin-block: 6px 16px;
+  }
+  .emblem {
+    display: none;
+  }
+  .content nav {
+    margin-top: 14px;
+  }
+  .home[data-searching='true'] .content > :is(h1, p) {
+    display: none;
+  }
+}

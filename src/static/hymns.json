@@ -1,5 +1,5 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.3",
   "songs": [
     {
       "number": 1,
@@ -5149,7 +5149,7 @@
         "Just when I need Him, He is my all,\nAnswering when upon Him I call;\nTenderly watching lest I should fall,\nJust when I need Him most."
       ],
       "chorus": "Just when I need Him most,\nJust when I need Him most,\nJesus is near to comfort and cheer,\nJust when I need Him most.",
-      "author": ""
+      "author": "William C. Poole"
     },
     {
       "number": 445,
@@ -5195,18 +5195,6 @@
     },
     {
       "number": 449,
-      "title": "Just when I need Him",
-      "verse": [
-        "Just when I need Him, Jesus is near,\nJust when I falter, just when I fear;\nReady to help me, ready to cheer,\nJust when I need Him most.",
-        "Just when I need Him, Jesus is true,\nNever forsaking, all the way through;\nGiving for burdens pleasures anew,\nJust when I need Him most.",
-        "Just when I need Him, Jesus is strong,\nBearing my burdens all the day long;\nFor all my sorrow giving a song,\nJust when I need Him most.",
-        "Just when I need Him, He is my all,\nAnswering when upon Him I call;\nTenderly watching lest I should fall,\nJust when I need Him most."
-      ],
-      "chorus": "Just when I need Him most,\nJust when I need Him most,\nJesus is near to comfort and cheer,\nJust when I need Him most.",
-      "author": "William C. Poole"
-    },
-    {
-      "number": 450,
       "title": "Just a closer walk with thee",
       "verse": [
         "I am weak but Thou art strong,\nJesus keep me from all wrong,\nI'll be satisfied as long,\nAs I walk, let me walk close to Thee.",
@@ -5216,7 +5204,7 @@
       "author": "Patsy Cline"
     },
     {
-      "number": 451,
+      "number": 450,
       "title": "Through it All",
       "verse": [
         "I've had many tears and sorrows,\nI've had questions for tomorrow,\nThere've been times I didn't know right from wrong,\nBut in every situation,\nGod gave blessed consolation,\nThat my trials only come to make me strong.",
@@ -5227,7 +5215,7 @@
       "author": "Andrae Crouch"
     },
     {
-      "number": 452,
+      "number": 451,
       "title": "How Big is God",
       "verse": [
         "Though man may strive to go beyond the reach of space,\nTo crawl beyond the distant shim'ring stars,\nThis world's a room so small within my Master's house,\nThe open sky's but a portion of His yard.",
@@ -5237,7 +5225,7 @@
       "author": "Andrae Crouch"
     },
     {
-      "number": 453,
+      "number": 452,
       "title": "O, For a Closer Walk With God",
       "verse": [
         "O, For a Closer Walk With God,\nA calm and heavenly frame,\nA light to shine upon the road\nThat leads me to the Lamb.",
@@ -5251,7 +5239,7 @@
       "author": "William Cowper"
     },
     {
-      "number": 454,
+      "number": 453,
       "title": "Keep Looking Up",
       "verse": [
         "Life has its joys and sorrows too,\nSometimes the mists will hide our view,\nIf we would hope and strength renew,\nThere’s just one thing to do.",
@@ -5261,7 +5249,7 @@
       "author": ""
     },
     {
-      "number": 455,
+      "number": 454,
       "title": "O God, our help in ages past",
       "verse": [
         "O God, our help in ages past,\nour hope for years to come,\nour shelter from the stormy blast,\nand our eternal home;",

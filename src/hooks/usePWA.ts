@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { notifications } from '@mantine/notifications';
 import { setupAnalyticsListeners } from '../utils/analytics';
 import setDebug from '../utils/logger';
+import { registerAppUpdates } from './appUpdates';
 
 // Initialize debug logger
 setDebug();
@@ -14,6 +15,8 @@ interface PWAState {
   installPrompt: any;
 }
 
+const updateApp = () => window.location.reload();
+
 export function usePWA() {
   const [pwaState, setPwaState] = useState<PWAState>({
     isInstallable: false,
@@ -22,19 +25,11 @@ export function usePWA() {
     installPrompt: null,
   });
 
-  const [serviceWorkerRegistration, setServiceWorkerRegistration] =
-    useState<ServiceWorkerRegistration | null>(null);
-
-  // Register service worker and set up analytics
   useEffect(() => {
-    // vite-plugin-pwa handles service worker registration automatically
-    // but we still need to set up update detection and messaging
-    if ('serviceWorker' in navigator) {
-      setupServiceWorkerListeners();
-    }
-
-    // Set up analytics management for offline/online modes
     setupAnalyticsListeners();
+    return registerAppUpdates(() => {
+      setPwaState((prev) => ({ ...prev, isUpdateAvailable: true }));
+    });
   }, []);
 
   // Monitor online/offline status
@@ -58,7 +53,6 @@ export function usePWA() {
 
       // Hide online and other connection-related notifications
       notifications.hide('online-status');
-      notifications.hide('cache-ready'); // Don't show both offline and cache-ready at same time
       notifications.show({
         id: 'offline-status',
         title: 'Offline Mode',
@@ -182,95 +176,6 @@ export function usePWA() {
     };
   }, []);
 
-  const setupServiceWorkerListeners = async () => {
-    try {
-      // Get the registration that vite-plugin-pwa created
-      const registration = await navigator.serviceWorker.ready;
-      setServiceWorkerRegistration(registration);
-
-      // Listen for service worker messages
-      navigator.serviceWorker.addEventListener('message', handleServiceWorkerMessage);
-
-      // Track if this is the initial installation
-      const isInitialInstall = !navigator.serviceWorker.controller;
-
-      // Check for updates
-      registration.addEventListener('updatefound', () => {
-        const newWorker = registration.installing;
-        if (newWorker) {
-          newWorker.addEventListener('statechange', () => {
-            // Only show update notification if:
-            // 1. The new worker is installed
-            // 2. There's already a controlling service worker (not first install)
-            // 3. The page is not being refreshed
-            if (
-              newWorker.state === 'installed' &&
-              navigator.serviceWorker.controller &&
-              !isInitialInstall
-            ) {
-              setPwaState((prev) => ({ ...prev, isUpdateAvailable: true }));
-
-              // Hide install-related notifications when showing update
-              notifications.hide('cache-ready');
-              notifications.hide('pwa-install');
-
-              notifications.show({
-                id: 'app-update',
-                title: 'App Update Available',
-                message: 'A new version is available. Refresh to update.',
-                color: 'blue',
-                autoClose: false,
-                withCloseButton: true,
-              });
-            }
-          });
-        }
-      });
-
-      // Also check if there's already an update waiting
-      if (registration.waiting && !isInitialInstall) {
-        setPwaState((prev) => ({ ...prev, isUpdateAvailable: true }));
-
-        // Hide conflicting notifications
-        notifications.hide('cache-ready');
-        notifications.hide('pwa-install');
-
-        notifications.show({
-          id: 'app-update',
-          title: 'App Update Available',
-          message: 'A new version is available. Refresh to update.',
-          color: 'blue',
-          autoClose: false,
-          withCloseButton: true,
-        });
-      }
-
-      // eslint-disable-next-line no-console
-      console.log('Service Worker listeners set up successfully');
-    } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error('Service Worker listener setup failed:', error);
-    }
-  };
-
-  const handleServiceWorkerMessage = (event: MessageEvent) => {
-    if (event.data && event.data.type === 'SW_INSTALLED') {
-      // Only show cache-ready notification if we're online and not showing update notifications
-      if (navigator.onLine && !pwaState.isUpdateAvailable) {
-        // Hide offline notification if showing cache-ready
-        notifications.hide('offline-status');
-
-        notifications.show({
-          id: 'cache-ready',
-          title: 'App Ready for Offline Use!',
-          message: event.data.message || 'All content has been cached and is available offline.',
-          color: 'green',
-          autoClose: 5000,
-        });
-      }
-    }
-  };
-
   const installApp = async () => {
     if (pwaState.installPrompt) {
       try {
@@ -296,16 +201,6 @@ export function usePWA() {
         // eslint-disable-next-line no-console
         console.error('Install prompt failed:', error);
       }
-    }
-  };
-
-  const updateApp = () => {
-    if (serviceWorkerRegistration) {
-      // Hide update notification immediately
-      notifications.hide('app-update');
-
-      serviceWorkerRegistration.waiting?.postMessage({ type: 'SKIP_WAITING' });
-      window.location.reload();
     }
   };
 

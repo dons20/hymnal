@@ -1,0 +1,39 @@
+.control,
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.control {
+  margin-top: 14px;
+  font-size: 16px;
+}
+.stepper {
+  border: 1px solid var(--edge);
+  background: var(--field);
+  border-radius: 9px;
+  output {
+    width: 50px;
+    text-align: center;
+  }
+}
+.options {
+  margin-top: 18px;
+  padding: 14px 0 4px;
+  border-block: 1px solid var(--stroke);
+  h3 {
+    font: 600 17px/1.4 var(--body-font);
+    margin: 0 0 4px;
+    color: var(--title);
+  }
+  button {
+    color: var(--blue);
+    font-size: 16px;
+    width: 100%;
+    justify-content: start;
+    gap: 10px;
+    svg {
+      width: 19px;
+    }
+  }
+}

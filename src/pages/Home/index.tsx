@@ -1,101 +1,131 @@
-import { useEffect } from 'react';
+import { ReactNode } from 'react';
+import styles from './Home.module.scss';
 import { Helmet } from '@dr.pogodin/react-helmet';
-import { FaMoon, FaSun } from 'react-icons/fa';
-import { Link } from 'react-router';
-import { ActionIcon, useMantineColorScheme } from '@mantine/core';
-import { HomepageSearch } from '@/components';
+import { IconAdjustments, IconArrowRight, IconBook, IconHeart } from '@tabler/icons-react';
+import { Link, useNavigate, useSearchParams } from 'react-router';
+import Results, { resultCount } from '@/components/Songs/Results';
+import { clampNumber, numeric, useResults } from '@/components/Songs/search';
+import SearchBox from '@/components/Songs/SearchBox';
 import { useMainContext } from '@/utils/context';
 
-import './Home.scss';
+// Each note starts partway across the screen and keeps its own tempo.
+const notes = [
+  ['♪', 24, 20],
+  ['♫', 72, 25],
+  ['♬', 43, 18],
+  ['♩', 87, 22],
+  ['♭', 9, 24],
+  ['♮', 66, 19],
+  ['♯', 18, 21],
+  ['♫', 81, 23],
+  ['♩', 34, 26],
+  ['♬', 12, 17],
+  ['♪', 64, 20],
+  ['♫', 89, 22],
+] as const;
 
-const meta = {
-  title: 'Homepage',
-  page: 'Home',
+type Props = {
+  themeToggle: ReactNode;
+  onSettings: () => void;
+  onPresent: (song: Song) => void;
 };
 
-// Music note symbols for the animated background
-const musicNotes = ['♪', '♫', '♬', '♩', '♭', '♮', '♯', '𝄞', '𝄢', '♬', '♪', '♫'];
-
-function HomeScreen() {
-  const { pages, dispatch } = useMainContext();
-  const { colorScheme, toggleColorScheme } = useMantineColorScheme();
-  const isDark = colorScheme === 'dark';
-
-  useEffect(() => {
-    dispatch!({ type: 'setTitle', payload: meta.title });
-  }, [dispatch]);
-
+export default function Home({ themeToggle, onSettings, onPresent }: Props) {
+  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const { songs } = useMainContext();
+  const query = clampNumber(params.get('query') ?? '', songs.length);
+  const results = useResults(query, false);
+  const searching = !!query.trim();
+  const searchUrl = `/search?query=${encodeURIComponent(query.trim())}`;
+  function submit() {
+    if (numeric(query) && results.length) {
+      navigate(`/song/${results[0].song.number}`, { state: { backLabel: 'Home' } });
+    } else if (searching) navigate(searchUrl);
+  }
   return (
-    <>
+    <main className={`scroller ${styles.home}`} data-searching={searching}>
       <Helmet>
-        <title>{`Hymns for All Times | ${meta.page}`}</title>
+        <title>Hymns for All Times | Home</title>
       </Helmet>
-
-      {/* Animated Background */}
-      <div className={`splash-background ${isDark ? 'dark-theme' : 'light-theme'}`}>
-        {musicNotes.map((note, index) => (
-          <div
-            key={index}
-            className={`music-note ${isDark ? 'dark-theme' : 'light-theme'}`}
-            style={{
-              animationDelay: `${-index * 2}s`,
-              top: `${10 + index * 7}%`,
-            }}
-          >
-            {note}
-          </div>
-        ))}
-      </div>
-
-      {/* Theme Toggle Button */}
-      <ActionIcon
-        className="theme-toggle"
-        variant="outline"
-        color="blue"
-        radius="md"
-        size="lg"
-        onClick={toggleColorScheme}
-        aria-label="Toggle color scheme"
-        style={{
-          position: 'fixed',
-          top: '20px',
-          right: '20px',
-          zIndex: 1000,
-          color: isDark ? '#fff' : '#1976d2',
-        }}
-      >
-        {isDark ? <FaSun size={18} /> : <FaMoon size={18} />}
-      </ActionIcon>
-
-      {/* Main Splash Content */}
-      <div className="splash-container" data-testid="homeWrapper">
-        <h1 className={`splash-title ${isDark ? 'dark-theme' : 'light-theme'}`}>
-          Hymns for All Times
-        </h1>
-
-        <p className={`splash-subtitle ${isDark ? 'dark-theme' : 'light-theme'}`}>
-          Discover and explore beautiful hymns for worship and reflection
-        </p>
-
-        {/* Homepage Search */}
-        <HomepageSearch isDark={isDark} />
-
-        {/* CTA Buttons */}
-        <div className="cta-buttons">
-          <Link to={pages.INDEX} className={`cta-button secondary ${isDark ? 'dark-theme' : ''}`}>
-            Browse All Songs
-          </Link>
-
-          <Link
-            to={pages.FAVOURITES}
-            className={`cta-button secondary ${isDark ? 'dark-theme' : ''}`}
-          >
-            View Favourites
-          </Link>
+      <div className={styles.backdrop} aria-hidden="true">
+        <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+          {[0, 1, 2, 3, 4].map((n) => (
+            <path
+              key={n}
+              transform={`translate(0 ${n * 16})`}
+              d="M-20 26 C410 265 710 202 1060 90 S1440 102 1480 130"
+            />
+          ))}
+        </svg>
+        <div className={styles.notes}>
+          {notes.map(([symbol, start, seconds], i) => (
+            <span
+              key={i}
+              style={{
+                top: `${8 + i * 7.4}%`,
+                transform: `translateX(${start}cqw)`,
+                animationDuration: `${seconds}s`,
+                animationDelay: `${(start / 100 - 1) * seconds}s`,
+              }}
+            >
+              {symbol}
+            </span>
+          ))}
         </div>
       </div>
-    </>
+      <div className={styles.utilities}>
+        {themeToggle}
+        <button type="button" aria-label="Settings" title="Settings" onClick={onSettings}>
+          <IconAdjustments />
+        </button>
+      </div>
+      <div className={styles.content}>
+        <div className={styles.emblem} aria-hidden="true">
+          <IconBook />
+        </div>
+        <h1>Hymns for All Times</h1>
+        <p>Discover and explore beautiful hymns for worship and reflection</p>
+        <div className={styles.search}>
+          <SearchBox
+            query={query}
+            onChange={(value) => setParams(value ? { query: value } : {}, { replace: true })}
+            onEnter={submit}
+            label="Search hymns and songs by number, title or words"
+            placeholder="Search hymns and songs..."
+            quickNumbers
+          />
+          {searching && (
+            <div className={styles.matches}>
+              <Results
+                results={results.slice(0, 4)}
+                query={query}
+                saved={false}
+                home
+                onPresent={onPresent}
+                onClear={() => navigate('/songs/index')}
+              />
+              <span className="visuallyHidden" role="status">
+                {resultCount(results.length, false)}
+              </span>
+              {results.length > 4 && (
+                <Link to={searchUrl}>
+                  View all {results.length} results <IconArrowRight />
+                </Link>
+              )}
+            </div>
+          )}
+        </div>
+        <nav aria-label="Library">
+          <Link to="/songs/index" className={styles.browse}>
+            Browse All Songs
+          </Link>
+          <Link to="/songs/favourites" className={styles.favourites}>
+            <IconHeart />
+            Favourites
+          </Link>
+        </nav>
+      </div>
+    </main>
   );
 }
-
-export default HomeScreen;

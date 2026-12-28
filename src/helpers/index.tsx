@@ -1,31 +1,7 @@
 import React from 'react';
-import setDebug from '@/utils/logger';
+import localForage from 'localforage';
 
-interface SongPropsA {
-  number: number;
-  title: string;
-  verse: string[];
-  chorus: string;
-  author?: string;
-}
-interface SongPropsB {
-  number: number;
-  title: string;
-  verse: string[];
-  chorus: string;
-  author: string;
-}
-
-export type SongProps = SongPropsA | SongPropsB;
-
-export type SongsDB = { songs: SongProps[]; version: string };
-
-setDebug();
-const { debug } = window;
-
-export function useQuery(search: string) {
-  return new URLSearchParams(search);
-}
+export type SongsDB = { songs: Song[]; version: string };
 
 /**
  * A helper to create a Context and Provider with no upfront default value, and
@@ -41,31 +17,40 @@ export function createCtx<A extends {} | null>() {
   return [useCtx, ctx.Provider, ctx.Consumer] as const; // 'as const' makes TypeScript infer a tuple
 }
 
-export async function updateFavesDB(indexes: number[]) {
-  const localForage = await import('localforage');
+// Keep the original zero-based storage keys. Translating at the storage boundary
+// lets old and new tabs share favourites without rewriting them on each upgrade.
+const removedIndex = 449 - 1;
+const retainedIndex = 444 - 1;
 
-  // Create a specific instance for favourites
-  const favesStore = localForage.default.createInstance({
-    name: 'Songs',
-    storeName: 'Favourites',
-    description: 'Your favourite songs',
+let store: LocalForage | undefined;
+function favouritesStore() {
+  store ??= localForage.createInstance({ name: 'Songs', storeName: 'Favourites' });
+  return store;
+}
+
+export async function readFavourites() {
+  const indexes = new Set<number>();
+  await favouritesStore().iterate((key: number) => {
+    if (key === removedIndex) indexes.add(retainedIndex);
+    else indexes.add(key > removedIndex ? key - 1 : key);
   });
+  return [...indexes];
+}
 
-  try {
-    // Clear existing favourites first
-    await favesStore.clear();
-
-    // Add each favourite index
-    const promises = indexes.map(async (item) => {
-      return favesStore.setItem(`${item}`, item);
-    });
-
-    await Promise.all(promises);
-    debug.log(
-      `%cFavourites updated: ${indexes.length} items`,
-      'color: #10b981; font-size: medium;'
-    );
-  } catch (err) {
-    if (err instanceof Error) debug.error('Failed to update favourites:', err.message);
+export async function saveFavourite(index: number, saved: boolean) {
+  const favourites = favouritesStore();
+  const key = index >= removedIndex ? index + 1 : index;
+  if (saved) {
+    await favourites.setItem(String(key), key);
+  } else {
+    await favourites.removeItem(String(key));
+    if (index === retainedIndex) await favourites.removeItem(String(removedIndex));
   }
+}
+
+export async function refreshSongs() {
+  for (const storeName of ['items', 'hash', 'version']) {
+    await localForage.createInstance({ name: 'Songs', storeName }).clear();
+  }
+  window.location.reload();
 }

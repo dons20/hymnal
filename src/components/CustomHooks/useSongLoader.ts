@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { SongsDB } from '@/helpers';
+import localForage from 'localforage';
+import { readFavourites, SongsDB } from '@/helpers';
 import hymns from '@/static/hymns.json';
 import setDebug from '@/utils/logger';
 
@@ -28,27 +29,26 @@ function createContentHash(data: SongsDB): string {
 function useSongLoader() {
   const [songs, setSongs] = useState<Song[]>([]);
   const [favourites, setFavourites] = useState<number[]>([]);
+  const [ready, setReady] = useState(false);
 
   /**
    * Loads songs from the bundled JSON and stores them locally
    */
   async function loadSongs() {
-    const localForage = await import('localforage');
-
-    if (!localForage.default.config) {
+    if (!localForage.config) {
       // If no storage available, just use the hymns directly
       setSongs(hymns.songs);
       return;
     }
 
-    localForage.default.config({
+    localForage.config({
       name: dbName,
       description: 'Stores the songs db and content hash for cache invalidation',
     });
 
     try {
-      const localSongs = localForage.default.createInstance({ name: dbName, storeName: 'items' });
-      const hashStore = localForage.default.createInstance({ name: dbName, storeName: 'hash' });
+      const localSongs = localForage.createInstance({ name: dbName, storeName: 'items' });
+      const hashStore = localForage.createInstance({ name: dbName, storeName: 'hash' });
 
       // Create content hash from current bundled data
       const currentHash = createContentHash(hymns as SongsDB);
@@ -58,7 +58,7 @@ function useSongLoader() {
 
       // Check if we have cached songs and if content hasn't changed
       const songsLength = await localSongs.length();
-      const hasValidCache = songsLength > 0 && storedHash === currentHash;
+      const hasValidCache = songsLength === hymns.songs.length && storedHash === currentHash;
 
       if (hasValidCache) {
         // Load from cache - content hasn't changed
@@ -69,7 +69,8 @@ function useSongLoader() {
         });
 
         if (songStorage.length > 0) {
-          setSongs(songStorage);
+          // IndexedDB iterates string keys in lexicographic order (1, 10, 100, ...).
+          setSongs(songStorage.sort((a, b) => a.number - b.number));
           debug.log(
             `%c${songStorage.length} songs loaded from local storage (cached)`,
             'color: #10b981; font-size: medium;'
@@ -110,22 +111,8 @@ function useSongLoader() {
   }
 
   async function loadFavourites() {
-    const localForage = await import('localforage');
-
-    if (!localForage.default.config) return;
-
-    // Create a specific instance for favourites
-    const favesStore = localForage.default.createInstance({
-      name: 'Songs',
-      storeName: 'Favourites',
-      description: 'Your favourite songs',
-    });
-
     try {
-      const localFavourites: number[] = [];
-      await favesStore.iterate((value: number) => {
-        localFavourites.push(value);
-      });
+      const localFavourites = await readFavourites();
       setFavourites(localFavourites);
       debug.log(
         `%c${localFavourites.length} favourites loaded`,
@@ -137,21 +124,12 @@ function useSongLoader() {
     }
   }
 
-  /**
-   * Initiates the process of loading songs and favourites
-   */
   useEffect(() => {
-    if (songs.length <= 1) {
-      debug.log(
-        '%cLoading Songs (Local-First)...',
-        'color: #3182ce; font-size: large; font-weight: bold'
-      );
-      loadSongs();
-      loadFavourites();
-    }
-  }, [songs.length]);
+    // Wait for both stores before enabling the favourite buttons.
+    Promise.all([loadSongs(), loadFavourites()]).then(() => setReady(true));
+  }, []);
 
-  return { songs, favourites, setFavourites };
+  return { songs: ready ? songs : [], favourites, setFavourites };
 }
 
 export default useSongLoader;

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="night" width="100%" height="100%" fill="currentColor">
+  <style>
+    :root { color: #477aa9 }
+    .staff { fill: none; stroke: #497fb0; stroke-width: 1.9; opacity: .48 }
+    :target { color: #b6d4ee }
+    :target .staff { stroke: #a2c0db; opacity: .36 }
+  </style>
+  <defs>
+    <g id="note">
+      <ellipse rx="11" ry="8" transform="rotate(-21)"/>
+      <path d="M9.7 -3V-48" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+    </g>
+    <g id="eighth">
+      <use href="#note"/>
+      <path d="M8.3 -48V-56H11C11 -41 37 -42 24 -16Q27 -32 11 -36V-48Z"/>
+    </g>
+    <g id="pair" transform="scale(.72) rotate(12)">
+      <use href="#note"/>
+      <use href="#note" x="35" y="-6"/>
+      <path d="M8.3 -55L46 -63V-53L8.3 -45Z"/>
+    </g>
+    <path id="left" d="M0 -60C40 -26 80 25 120 62S200 117 240 107S320 60 360 23"/>
+    <path id="right" d="M0 -17C40 13 80 48 120 62S200 71 240 45S320 -24 360 -61"/>
+  </defs>
+  <!-- Only the staves stretch. Notes keep their proportions on very wide screens. -->
+  <svg y="71%" width="50%" overflow="visible">
+    <svg class="staff" width="100%" height="200" viewBox="0 0 360 200" preserveAspectRatio="none" overflow="visible">
+      <use href="#left" y="-36"/>
+      <use href="#left" y="-18"/>
+      <use href="#left"/>
+      <use href="#left" y="18"/>
+      <use href="#left" y="36"/>
+    </svg>
+    <g opacity=".55">
+      <use href="#eighth" x="21%" y="17"/>
+      <use href="#note" x="60%" y="101"/>
+    </g>
+  </svg>
+  <svg x="50%" y="31%" width="50%" overflow="visible">
+    <svg class="staff" width="100%" height="200" viewBox="0 0 360 200" preserveAspectRatio="none" overflow="visible">
+      <use href="#right" y="-36"/>
+      <use href="#right" y="-18"/>
+      <use href="#right"/>
+      <use href="#right" y="18"/>
+      <use href="#right" y="36"/>
+    </svg>
+    <g opacity=".55">
+      <use href="#note" x="36%" y="65"/>
+      <use href="#eighth" x="72%" y="50"/>
+    </g>
+  </svg>
+  <g opacity=".23">
+    <use href="#pair" x="14.5%" y="33%"/>
+    <svg x="27.5%" y="45%" overflow="visible"><use href="#note" transform="scale(.51) rotate(4)"/></svg>
+    <svg x="76%" y="73%" overflow="visible"><use href="#eighth" transform="scale(.7) rotate(15)"/></svg>
+    <svg x="88.5%" y="61%" overflow="visible"><use href="#note" transform="scale(.43) rotate(8)"/></svg>
+  </g>
+</svg>

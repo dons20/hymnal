@@ -1,0 +1,82 @@
+.header {
+  border-bottom: 1px solid var(--stroke);
+  background: var(--raised);
+
+  > nav {
+    display: flex;
+    align-items: center;
+    width: var(--book-width);
+    padding: 12px var(--inset);
+    margin: auto;
+    gap: 8px;
+  }
+}
+.header .brand {
+  margin-right: auto;
+  padding: 0;
+  gap: 11px;
+  color: var(--title);
+  font: 700 min(2.8vw, 21px)/1.1 var(--header-font);
+  letter-spacing: -0.65px;
+  svg {
+    width: 29px;
+    height: 29px;
+    color: var(--accent);
+  }
+  &:hover {
+    background: transparent;
+    color: var(--blue);
+  }
+}
+
+.songs,
+.favourites {
+  padding-inline: 14px;
+}
+.songs:hover,
+.songs[aria-current] {
+  color: var(--blue);
+  background: var(--hover);
+}
+.favourites {
+  &[aria-current] svg {
+    fill: currentColor;
+  }
+  &:hover,
+  &[aria-current] {
+    color: var(--heart);
+    background: var(--heart-bg);
+  }
+}
+
+@media (max-width: 660px) {
+  .header > nav {
+    gap: 0;
+    padding-block: 6px;
+  }
+  .header .brand {
+    font-size: clamp(14px, 4vw, 17px);
+    gap: 6px;
+    svg {
+      width: 22px;
+    }
+  }
+  .songs,
+  .favourites {
+    padding-inline: 8px;
+    span {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 419px) {
+  .header .brand svg {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .header nav {
+    padding-inline: 2%;
+  }
+}
