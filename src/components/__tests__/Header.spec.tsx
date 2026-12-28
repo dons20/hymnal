@@ -5,6 +5,34 @@ import { renderApp } from '@/helpers/tests';
 
 describe('Header', () => {
   afterEach(() => localStorage.clear());
+  it('switches only the visible theme and preserves the current section', async () => {
+    const user = userEvent.setup();
+    renderApp('/song/1');
+    const button = (name: string) => screen.getByRole('button', { name });
+    const app = screen.getByRole('main').closest('[data-theme]');
+    await user.click(button('Switch to dark mode'));
+    expect(app).toHaveAttribute('data-theme', 'night');
+    await user.click(button('Present'));
+    await user.keyboard('{ArrowRight}');
+    await user.click(button('Switch to light mode'));
+    expect(app).toHaveAttribute('data-theme', 'light');
+    expect(screen.getByRole('progressbar', { name: 'Hymn progress' })).toHaveAttribute(
+      'aria-valuenow',
+      '2'
+    );
+    await user.keyboard('n2');
+    await user.click(button('Switch to dark mode'));
+    expect(app).toHaveAttribute('data-theme', 'projection');
+    expect(screen.getByRole('searchbox')).toHaveValue('2');
+    await user.click(button('Browse hymns'));
+    await user.click(button('Switch to light mode'));
+    await user.click(button('Leave presentation'));
+    expect(app).toHaveAttribute('data-theme', 'night');
+    await user.click(button('Settings'));
+    expect(button('Library dark mode')).toHaveAttribute('aria-pressed', 'true');
+    expect(button('Projection dark mode')).toHaveAttribute('aria-pressed', 'false');
+  });
+
   it('keeps the homepage, index and favourites links separate', async () => {
     const user = userEvent.setup();
     renderApp('/home', SongsDB, [1]);

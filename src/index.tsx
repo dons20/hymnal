@@ -17,15 +17,7 @@ import { theme } from '@/theme';
 import 'focus-visible/dist/focus-visible';
 import './index.scss';
 
-// Register PWA service worker
-import { registerSW } from 'virtual:pwa-register';
 import App from './App';
-
-// Register service worker with auto-update
-registerSW({
-  onNeedRefresh() {},
-  onOfflineReady() {},
-});
 
 const container = document.getElementById('root');
 

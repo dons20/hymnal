@@ -1,13 +1,7 @@
+import { ReactNode } from 'react';
 import styles from './Home.module.scss';
 import { Helmet } from '@dr.pogodin/react-helmet';
-import {
-  IconAdjustments,
-  IconArrowRight,
-  IconBook,
-  IconHeart,
-  IconMoon,
-  IconSun,
-} from '@tabler/icons-react';
+import { IconAdjustments, IconArrowRight, IconBook, IconHeart } from '@tabler/icons-react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import Results, { resultCount } from '@/components/Songs/Results';
 import { clampNumber, numeric, useResults } from '@/components/Songs/search';
@@ -31,13 +25,12 @@ const notes = [
 ] as const;
 
 type Props = {
-  dark: boolean;
-  toggleTheme: () => void;
+  themeToggle: ReactNode;
   onSettings: () => void;
   onPresent: (song: Song) => void;
 };
 
-export default function Home({ dark, toggleTheme, onSettings, onPresent }: Props) {
+export default function Home({ themeToggle, onSettings, onPresent }: Props) {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const { songs } = useMainContext();
@@ -82,14 +75,7 @@ export default function Home({ dark, toggleTheme, onSettings, onPresent }: Props
         </div>
       </div>
       <div className={styles.utilities}>
-        <button
-          type="button"
-          aria-label="Toggle color scheme"
-          title={dark ? 'Light mode' : 'Dark mode'}
-          onClick={toggleTheme}
-        >
-          {dark ? <IconSun /> : <IconMoon />}
-        </button>
+        {themeToggle}
         <button type="button" aria-label="Settings" title="Settings" onClick={onSettings}>
           <IconAdjustments />
         </button>

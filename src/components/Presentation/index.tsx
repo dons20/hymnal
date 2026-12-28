@@ -3,6 +3,7 @@ import styles from './Presentation.module.scss';
 import { IconChevronDown, IconChevronRight } from '@tabler/icons-react';
 import { useWindowEvent } from '@mantine/hooks';
 import { usePreferences } from '@/components/Settings/usePreferences';
+import ThemeToggle from '@/components/ThemeToggle';
 import Controls from './Controls';
 import Lyrics from './Lyrics';
 import NextHymn from './NextHymn';
@@ -128,6 +129,9 @@ export default function Presentation({
     follow(event.clientX >= rect.left + rect.width / 2 ? 1 : -1);
   });
 
+  const themeToggle = (
+    <ThemeToggle dark={!preferences.projectionLight} onToggle={preferences.toggleProjection} />
+  );
   return (
     <>
       <main
@@ -137,6 +141,7 @@ export default function Presentation({
         tabIndex={-1}
         aria-label="Hymn projection"
         inert={choosing}
+        aria-hidden={choosing}
         onPointerMove={controls.track}
         onPointerLeave={controls.leaveBottom}
         onPointerDown={(event) => {
@@ -177,7 +182,7 @@ export default function Presentation({
                 : 1);
         }}
       >
-        <TopBar onLeave={() => onLeave(song)}>
+        <TopBar themeToggle={themeToggle} onLeave={() => onLeave(song)}>
           <SongTitle song={song} />
           <div
             className={styles.progress}
@@ -252,7 +257,14 @@ export default function Presentation({
           }}
         />
       </main>
-      {choosing && <NextHymn song={song} onLeave={() => onLeave(song)} onStart={start} />}
+      {choosing && (
+        <NextHymn
+          song={song}
+          themeToggle={themeToggle}
+          onLeave={() => onLeave(song)}
+          onStart={start}
+        />
+      )}
     </>
   );
 }

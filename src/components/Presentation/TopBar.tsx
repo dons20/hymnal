@@ -13,22 +13,27 @@ export function SongTitle({ song }: { song: Song }) {
 
 export default function TopBar({
   children,
+  themeToggle,
   onLeave,
 }: {
   children: ReactNode;
+  themeToggle: ReactNode;
   onLeave: () => void;
 }) {
   return (
     <header className={styles.top}>
       {children}
-      <button
-        type="button"
-        aria-label="Leave presentation"
-        title="Leave presentation"
-        onClick={onLeave}
-      >
-        <IconX />
-      </button>
+      <div className={styles.actions}>
+        {themeToggle}
+        <button
+          type="button"
+          aria-label="Leave presentation"
+          title="Leave presentation"
+          onClick={onLeave}
+        >
+          <IconX />
+        </button>
+      </div>
     </header>
   );
 }

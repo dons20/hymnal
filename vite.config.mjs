@@ -16,8 +16,6 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,webmanifest,woff2}'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/_/, /\/[^/?]+\.[^/]+$/],
-        // Only apply runtime caching, skip precaching in development
-        globIgnores: ['dev-dist'],
         skipWaiting: true,
         clientsClaim: true,
         runtimeCaching: [
@@ -89,9 +87,8 @@ export default defineConfig({
           },
         ]
       },
-      devOptions: {
-        enabled: true,
-      },
+      // Vite serves live edits. Use the production preview to test offline mode.
+      devOptions: { enabled: false },
     }),
   ],
   test: {

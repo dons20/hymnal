@@ -27,8 +27,12 @@
   align-items: center;
   height: var(--top-height);
   padding-inline: max(6px, 2cqw);
-  button:last-child {
-    margin-left: auto;
+}
+.actions {
+  display: flex;
+  margin-left: auto;
+  gap: 4px;
+  button {
     color: var(--sub);
     width: 44px;
     height: 44px;

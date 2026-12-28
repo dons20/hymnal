@@ -1,8 +1,15 @@
+import { ReactNode } from 'react';
 import styles from './Header.module.scss';
 import { IconAdjustments, IconBook, IconHeart, IconMusic } from '@tabler/icons-react';
 import { Link, NavLink, useLocation } from 'react-router';
 
-export default function Header({ onSettings }: { onSettings: () => void }) {
+export default function Header({
+  themeToggle,
+  onSettings,
+}: {
+  themeToggle: ReactNode;
+  onSettings: () => void;
+}) {
   const { pathname } = useLocation();
   return (
     <header className={styles.header}>
@@ -32,6 +39,7 @@ export default function Header({ onSettings }: { onSettings: () => void }) {
           <IconHeart />
           <span>Favourites</span>
         </NavLink>
+        {themeToggle}
         <button type="button" aria-label="Settings" title="Settings" onClick={onSettings}>
           <IconAdjustments />
         </button>

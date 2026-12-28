@@ -51,12 +51,14 @@ async function capture(browser, mobile) {
   }
   const browse = page.getByRole('link', { name: 'Browse All Songs', exact: true });
   await shot('home-light');
-  await activate(button('Toggle color scheme'));
+  await activate(button('Switch to dark mode'));
   await shot('home-dark');
-  await activate(button('Toggle color scheme'));
+  await activate(button('Switch to light mode'));
   await search.fill('solid rock');
   await shot('home-search');
   await activate(browse);
+  await activate(button('Switch to dark mode'));
+  await activate(button('Switch to light mode'));
   for (const number of [2, 5]) await save(number);
   await shot('library-light');
   await activate(button('Filters'));
@@ -154,7 +156,7 @@ async function capture(browser, mobile) {
   assert.equal(await hymnTitle.isVisible(), !mobile);
   await shot('lookup');
   await search.press('Enter');
-  await page.keyboard.press('t');
+  await activate(button('Switch to light mode'));
   await shot('projection-light');
 
   await page.keyboard.press('t');

@@ -10,6 +10,10 @@ On the homepage, type a hymn number and press Enter to open it. Search by title 
 
 In the index, press Enter to open the first result. Use the heart to save a favourite on this device. Settings lets you choose fonts, text size and separate themes for reading and projection. The **App and offline storage** section includes the song cache and any available install or update actions.
 
+The sun or moon in the header switches the theme for the current view. The library and presentation remember their choices separately. On very narrow screens, both controls remain available in Settings.
+
+Hymns 444 and 449 share the same lyrics and favourite. The index lists the hymn once under 444. You can still open or present either number directly.
+
 On wide screens, use **Settings → Library background** to choose Music (the default), Endpapers, Stained glass or Plain. The artwork stays still beside the songs and fades away on smaller screens. Your choice is saved on this device and has no effect on the homepage or projection.
 
 ## Presenting
@@ -80,10 +84,12 @@ If you have any suggestions feel free to open an issue!
 Get started by ensuring you have an up-to-date version of Node.js (LTS recommended) with npm or yarn installed.
 
 - `npm install` to install dependencies
-- `npm run dev` - Launches the Vite development server
+- `npm run dev` - Launches Vite with live updates and no service worker
 - `npm test` - Typechecks, lints, runs unit tests (Vitest), and builds
 - `npm run build` - Builds the production app (see `build.sh`)
 - `npm run preview` - Previews a production build locally
 - `APP_URL=http://localhost:4173 node scripts/capture-screenshots.js` - Refresh the screenshots against the running preview. Install Chromium first with `npx playwright install chromium`.
+
+To test offline use and updates, run `npm run build` and then `npm run preview`. Leave the tab open and rebuild in another terminal. A visible localhost preview checks every 10 seconds. Hosted builds check hourly. Both check when you return to the app or reconnect. A ready update waits for you to leave presentation mode, close dialogs and finish editing a search.
 
 Optional: Storybook is available for component development via `npm run storybook`.

@@ -16,7 +16,7 @@
   padding: 0;
   gap: 11px;
   color: var(--title);
-  font: 700 21px/1.1 var(--header-font);
+  font: 700 min(2.8vw, 21px)/1.1 var(--header-font);
   letter-spacing: -0.65px;
   svg {
     width: 29px;
@@ -55,7 +55,7 @@
     padding-block: 6px;
   }
   .header .brand {
-    font-size: clamp(14px, 4.25vw, 17px);
+    font-size: clamp(14px, 4vw, 17px);
     gap: 6px;
     svg {
       width: 22px;
@@ -70,10 +70,12 @@
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 419px) {
   .header .brand svg {
     display: none;
   }
+}
+@media (max-width: 360px) {
   .header nav {
     padding-inline: 2%;
   }

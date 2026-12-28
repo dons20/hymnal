@@ -1,4 +1,4 @@
-import { Ref, useLayoutEffect, useRef, useState } from 'react';
+import { ReactNode, Ref, useLayoutEffect, useRef, useState } from 'react';
 import styles from './NextHymn.module.scss';
 import {
   IconArrowLeft,
@@ -16,6 +16,7 @@ import TopBar, { SongTitle } from './TopBar';
 
 type Props = {
   song: Song;
+  themeToggle: ReactNode;
   onLeave: () => void;
   onStart: (song: Song) => void;
 };
@@ -82,7 +83,7 @@ function Lookup({
   );
 }
 
-export default function NextHymn({ song, onLeave, onStart }: Props) {
+export default function NextHymn({ song, themeToggle, onLeave, onStart }: Props) {
   const { songs } = useMainContext();
   const [query, setQuery] = useState('');
   const [browsing, setBrowsing] = useState(false);
@@ -129,7 +130,7 @@ export default function NextHymn({ song, onLeave, onStart }: Props) {
       tabIndex={-1}
       aria-label={browsing ? 'Search hymns' : 'Next hymn'}
     >
-      <TopBar onLeave={onLeave}>
+      <TopBar themeToggle={themeToggle} onLeave={onLeave}>
         <div className={styles.prior}>
           <SongTitle song={song} />
         </div>
