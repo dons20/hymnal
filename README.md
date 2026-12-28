@@ -2,52 +2,50 @@
 
 ![Social Banner](./public/social_banner.jpg)
 
-A modern, React + TypeScript progressive web app (PWA) for browsing and displaying hymns. It’s built with Mantine UI, React Router, Fuse.js (search), and localforage (offline storage), bundled with Vite. Dark mode is supported and adapts to your device preferences.
+Hymns for All Times is an offline-capable hymnal built with React, TypeScript, Mantine, React Router, localForage and Vite. After the first online visit, the app caches the hymns and fonts for offline use.
 
-While this particular version is built with a specific object structure in mind (Songs), it is flexible enough to work with other setups, provided you update the types.
+## Finding and reading a hymn
+
+Type a number in the library to find one hymn, or search for a title or a phrase from the lyrics. Press Enter to open the first result. Use the heart to save a favourite on this device. Settings lets you choose the fonts, text size and separate themes for reading and projection.
+
+## Presenting
+
+Select the projector icon in the library or **Present** in the reader. The app requests full screen when the browser allows it. To reveal the controls, pause the pointer at the bottom, tap the chevron or press Tab. On a mirrored display, the congregation can also see the controls and search.
+
+| Action | Controls |
+| --- | --- |
+| Reveal more lines, then advance at the end | Right half of screen, Space or Page Down |
+| Go back through the lyrics | Left half, Shift + Space or Page Up |
+| Scroll within a section | Wheel, trackpad, vertical touch or Up / Down arrows |
+| Jump directly between sections | Left / Right arrows, horizontal swipe or section buttons |
+| Choose another hymn | N or advance past the last section |
+| Change text size, theme or full screen | + / −, T or F |
 
 ## Screenshots
 
-Desktop — Light
-
-![](<./promo/Desktop - Home (Light).png>)
+![Hymn library](./promo/desktop-library-light.png)
 
 <details>
-<summary>See more image previews</summary>
+<summary>Browse desktop and mobile screenshots</summary>
 
-![](<./promo/Desktop - Song List (Light).png>)
-
-![](<./promo/Desktop - Song Display (Light).png>)
-
-Desktop — Dark
-
-![](<./promo/Desktop - Home (Dark).png>)
-
-![](<./promo/Desktop - Song List (Dark).png>)
-
-![](<./promo/Desktop - Song Display (Dark).png>)
-
-Desktop — Presentation Mode
-
-![](<./promo/Desktop - Presentation Song 1.png>)
-
-![](<./promo/Desktop - Presentation Song 133 (Chorus).png>)
-
-Mobile (iPhone 12) — Light
-
-![](<./promo/iPhone 12 - Home (Light).png>)
-
-![](<./promo/iPhone 12 - Song List (Light).png>)
-
-![](<./promo/iPhone 12 - Song Display (Light).png>)
-
-Mobile (iPhone 12) — Dark
-
-![](<./promo/iPhone 12 - Home (Dark).png>)
-
-![](<./promo/iPhone 12 - Song List (Dark).png>)
-
-![](<./promo/iPhone 12 - Song Display (Dark).png>)
+| View | Desktop | Mobile |
+| --- | --- | --- |
+| Library · Light | [View desktop](./promo/desktop-library-light.png) | [View mobile](./promo/mobile-library-light.png) |
+| Library · Dark | [View desktop](./promo/desktop-library-dark.png) | [View mobile](./promo/mobile-library-dark.png) |
+| Hymn number | [View desktop](./promo/desktop-number.png) | [View mobile](./promo/mobile-number.png) |
+| Lyric search | [View desktop](./promo/desktop-search.png) | [View mobile](./promo/mobile-search.png) |
+| Filters | [View desktop](./promo/desktop-filters.png) | [View mobile](./promo/mobile-filters.png) |
+| Favourites | [View desktop](./promo/desktop-favourites.png) | [View mobile](./promo/mobile-favourites.png) |
+| Reader · Light | [View desktop](./promo/desktop-reader-light.png) | [View mobile](./promo/mobile-reader-light.png) |
+| Reader · Dark | [View desktop](./promo/desktop-reader-dark.png) | [View mobile](./promo/mobile-reader-dark.png) |
+| Reading settings | [View desktop](./promo/desktop-settings.png) | [View mobile](./promo/mobile-settings.png) |
+| Presentation settings | [View desktop](./promo/desktop-projection-settings.png) | [View mobile](./promo/mobile-projection-settings.png) |
+| Verse | [View desktop](./promo/desktop-verse.png) | [View mobile](./promo/mobile-verse.png) |
+| Projection · Light | [View desktop](./promo/desktop-projection-light.png) | [View mobile](./promo/mobile-projection-light.png) |
+| Hymn 133 · Chorus | [View desktop](./promo/desktop-chorus.png) | [View mobile](./promo/mobile-chorus.png) |
+| Presentation controls | [View desktop](./promo/desktop-controls.png) | [View mobile](./promo/mobile-controls.png) |
+| Next hymn | [View desktop](./promo/desktop-next-hymn.png) | [View mobile](./promo/mobile-next-hymn.png) |
+| Next hymn search | [View desktop](./promo/desktop-lookup.png) | [View mobile](./promo/mobile-lookup.png) |
 
 </details>
 
@@ -70,6 +68,6 @@ Get started by ensuring you have an up-to-date version of Node.js (LTS recommend
 - `npm test` - Typechecks, lints, runs unit tests (Vitest), and builds
 - `npm run build` - Builds the production app (see `build.sh`)
 - `npm run preview` - Previews a production build locally
-- `npm run analyze` - Analyzes the built bundle (after build)
+- `APP_URL=http://localhost:4173 node scripts/capture-screenshots.js` - Refresh the screenshots against the running preview. Install Chromium first with `npx playwright install chromium`.
 
 Optional: Storybook is available for component development via `npm run storybook`.
