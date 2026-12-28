@@ -185,7 +185,9 @@ export default function Presentation({
           tabIndex={-1}
         >
           <div ref={paper} className={styles.paper} data-paired={Array.isArray(section.content)}>
-            <Lyrics content={section.content} />
+            <div key={index} className={styles.section}>
+              <Lyrics content={section.content} />
+            </div>
           </div>
         </div>
         {(above || below) && (
@@ -217,7 +219,9 @@ export default function Presentation({
             </button>
           )}
           <span className={styles.caption} aria-live="polite">
-            {section.label}
+            <span key={index} className={styles.section}>
+              {section.label}
+            </span>
           </span>
         </div>
         <Controls

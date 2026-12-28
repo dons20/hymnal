@@ -19,6 +19,20 @@
   }
 }
 
+// The scroll pane and live region persist while their contents change.
+// Removing the animation while choosing a hymn lets it replay on return.
+.stage:not([inert]) {
+  .section,
+  .name,
+  .metadata strong {
+    animation: var(--projection-fade, none);
+  }
+}
+.stage ~ dialog[open],
+.stage ~ dialog[open]::backdrop {
+  animation: var(--projection-fade, none);
+}
+
 .pane {
   overflow-y: auto;
   overflow-x: hidden;

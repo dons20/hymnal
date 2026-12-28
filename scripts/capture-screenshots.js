@@ -130,6 +130,26 @@ async function capture(browser, mobile) {
     if (i === 1) await shot('hymn-3-chorus');
     assert.deepEqual(await origin(), first, `Hymn 3 moved at section ${i + 1} on ${device}`);
   }
+
+  // Check the actual CSS on a section change, including the reduced-motion
+  // setting used for the screenshots. Pause mid-fade to catch any movement.
+  await page.addStyleTag({ content: '[data-paired] * { animation-play-state: paused !important }' });
+  const lyrics = page.locator('[data-paired]');
+  await page.keyboard.press('ArrowLeft');
+  await page.getByText('Verse 4 of 4', { exact: true }).first().waitFor();
+  assert.equal(await lyrics.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.keyboard.press('ArrowRight');
+  await page.getByText('Chorus 4 of 4', { exact: true }).first().waitFor();
+  const opacities = await lyrics.evaluate((el) =>
+    el.getAnimations({ subtree: true }).map((animation) => {
+      animation.currentTime = animation.effect.getTiming().duration / 2;
+      return Number(getComputedStyle(animation.effect.target).opacity);
+    })
+  );
+  assert.equal(opacities.length, 1);
+  assert.ok(opacities[0] > 0 && opacities[0] < 1);
+  assert.deepEqual(await origin(), first, `Hymn 3 moved during the fade on ${device}`);
   await page.close();
 }
 

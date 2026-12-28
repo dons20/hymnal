@@ -8,6 +8,10 @@
   :global([data-theme='light']) & {
     background: var(--canvas);
   }
+  // Switching between number entry and search only replaces the centre panel.
+  > * {
+    animation: var(--projection-fade, none);
+  }
 }
 .header,
 .buttons,

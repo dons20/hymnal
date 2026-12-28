@@ -219,8 +219,8 @@ body,
   }
 }
 
-// Only the page changes on navigation. The frame, header and projector stay still.
 @media (prefers-reduced-motion: no-preference) {
+  // Only the library page moves. Keep the frame and header in place.
   .library > main,
   .book > main {
     animation: enter-page 220ms cubic-bezier(0.2, 0.75, 0.3, 1);
@@ -228,11 +228,20 @@ body,
   .book > main {
     --entry-offset: 8px;
   }
+  // Projected text stays anchored and is visible from the first frame.
+  .hymnal {
+    --projection-fade: enter-projection 180ms ease-out;
+  }
 }
 @keyframes enter-page {
   from {
     opacity: 0.15;
     transform: translateY(var(--entry-offset, 0));
+  }
+}
+@keyframes enter-projection {
+  from {
+    opacity: 0.35;
   }
 }
 .hymnal .scroller {
