@@ -17,8 +17,7 @@
 }
 .buttons,
 .tools,
-.digits,
-.prior {
+.digits {
   display: flex;
   align-items: center;
 }
@@ -69,15 +68,11 @@
   flex-wrap: wrap;
 }
 .prior {
-  margin-inline: 5%;
-  padding-block: 12px;
-  gap: 14px;
-  color: var(--sub);
-  font-size: clamp(15px, 1.65cqw, 24px);
-  b {
-    font: 700 20px/1 var(--header-font);
-    color: var(--ink);
-  }
+  min-width: 0;
+  margin-right: 2cqw;
+}
+.number {
+  display: none;
 }
 .lookup {
   display: flex;
@@ -156,6 +151,9 @@
 @container (max-width: 760px) or (max-height: 500px) {
   .prior {
     display: none;
+  }
+  .number {
+    display: inline;
   }
 }
 @container (max-height: 500px) {

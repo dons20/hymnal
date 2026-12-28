@@ -7,7 +7,7 @@ import Controls from './Controls';
 import Lyrics from './Lyrics';
 import NextHymn from './NextHymn';
 import { sectionsFor } from './sections';
-import TopBar from './TopBar';
+import TopBar, { SongTitle } from './TopBar';
 import { useControls } from './useControls';
 import { useViewport } from './useViewport';
 import { useWakeLock } from './useWakeLock';
@@ -178,6 +178,7 @@ export default function Presentation({
         }}
       >
         <TopBar onLeave={() => onLeave(song)}>
+          <SongTitle song={song} />
           <div
             className={styles.progress}
             role="progressbar"
@@ -219,8 +220,11 @@ export default function Presentation({
           </div>
         )}
         <div className={styles.metadata}>
-          <strong>{song.number}</strong>
-          <span className={styles.name}>{song.title}</span>
+          <span className={styles.caption} aria-live="polite">
+            <span key={index} className={styles.section}>
+              {section.label}
+            </span>
+          </span>
           {(above || below) && (
             <button
               type="button"
@@ -233,11 +237,6 @@ export default function Presentation({
               {below ? <IconChevronDown /> : <IconChevronRight />}
             </button>
           )}
-          <span className={styles.caption} aria-live="polite">
-            <span key={index} className={styles.section}>
-              {section.label}
-            </span>
-          </span>
         </div>
         <Controls
           controls={controls}

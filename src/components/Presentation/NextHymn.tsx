@@ -12,7 +12,7 @@ import { useMainContext } from '@/utils/context';
 import Results, { resultCount } from '../Songs/Results';
 import { numeric, useResults } from '../Songs/search';
 import SearchBox from '../Songs/SearchBox';
-import TopBar from './TopBar';
+import TopBar, { SongTitle } from './TopBar';
 
 type Props = {
   song: Song;
@@ -130,9 +130,18 @@ export default function NextHymn({ song, onLeave, onStart }: Props) {
       aria-label={browsing ? 'Search hymns' : 'Next hymn'}
     >
       <TopBar onLeave={onLeave}>
-        <button type="button" onClick={() => onStart(song)}>
+        <div className={styles.prior}>
+          <SongTitle song={song} />
+        </div>
+        <button
+          type="button"
+          aria-label={`Restart hymn ${song.number}`}
+          onClick={() => onStart(song)}
+        >
           <IconRotate2 />
-          Restart hymn {song.number}
+          <span>
+            Restart hymn <span className={styles.number}>{song.number}</span>
+          </span>
         </button>
       </TopBar>
       {browsing ? (
@@ -169,10 +178,6 @@ export default function NextHymn({ song, onLeave, onStart }: Props) {
           </div>
         </div>
       )}
-      <div className={styles.prior}>
-        <b>{song.number}</b>
-        {song.title}
-      </div>
     </main>
   );
 }

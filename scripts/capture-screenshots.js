@@ -102,6 +102,15 @@ async function capture(browser, mobile) {
   await page.getByRole('main', { name: 'Hymn projection' }).waitFor();
   const progress = page.getByRole('progressbar', { name: 'Hymn progress' });
   const exit = await button('Leave presentation').boundingBox();
+  const hymnTitle = page
+    .getByRole('main')
+    .locator('header')
+    .getByText('Jesus Opened Up The Way', { exact: true });
+  const title = await hymnTitle.boundingBox();
+  const bar = await progress.boundingBox();
+  assert.ok(title.x < page.viewportSize().width * 0.2 && title.y < exit.y + exit.height);
+  assert.ok(title.x + title.width < exit.x);
+  assert.ok(title.x + title.width <= bar.x || title.y + title.height <= bar.y);
   assert.ok(exit.y < 32 && exit.x > page.viewportSize().width * 0.8);
   assert.equal(await progress.getAttribute('aria-valuenow'), '1');
   await shot('verse');
@@ -119,12 +128,14 @@ async function capture(browser, mobile) {
   const checkFocus = async () =>
     assert.equal(await search.evaluate((el) => el === document.activeElement), !mobile);
   await checkFocus();
+  assert.equal(await hymnTitle.isVisible(), !mobile);
   if (!mobile) await search.fill('23');
   await shot('next-hymn');
   await search.fill('solid rock');
   await search.press('Enter');
   await page.getByRole('searchbox', { name: 'Search all hymns' }).waitFor();
   await checkFocus();
+  assert.equal(await hymnTitle.isVisible(), !mobile);
   await shot('lookup');
   await search.press('Enter');
   await page.keyboard.press('t');

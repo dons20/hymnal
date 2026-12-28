@@ -16,7 +16,7 @@ On wide screens, use **Settings → Library background** to choose Music (the de
 
 Select the projection screen icon in the library or **Present** in the reader. The app requests full screen when the browser allows it. To reveal the controls, pause the pointer at the bottom, tap the chevron or press Tab. On a mirrored display, the congregation can also see the controls and search.
 
-Each segment at the top represents one verse or chorus. The vertical indicator on the right shows how far you’ve scrolled within a longer section. On touch screens, tap the search field in **Next hymn** to bring up the keyboard.
+The hymn number and title stay in the upper left. Each segment at the top represents one verse or chorus. The vertical indicator on the right shows how far you’ve scrolled within a longer section. On touch screens, tap the search field in **Next hymn** to bring up the keyboard.
 
 | Action | Controls |
 | --- | --- |
