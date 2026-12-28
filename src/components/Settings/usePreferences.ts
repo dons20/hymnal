@@ -9,9 +9,17 @@ export const fonts = {
   'System default': 'system-ui, sans-serif',
 };
 
+export const backgrounds = {
+  music: 'Music',
+  paper: 'Endpapers',
+  glass: 'Stained glass',
+  plain: 'Plain',
+};
+
 type Preferences = {
   font: keyof typeof fonts;
   display: keyof typeof fonts;
+  background: keyof typeof backgrounds;
   scale: number;
   projectionLight: boolean;
 };
@@ -19,16 +27,19 @@ type Preferences = {
 const defaults: Preferences = {
   font: 'Atkinson Hyperlegible Next',
   display: 'Besley',
+  background: 'music',
   scale: 100,
   projectionLight: false,
 };
 
 export function usePreferences() {
-  const [settings, save] = useLocalStorage<Preferences>({
+  const [stored, save] = useLocalStorage<Partial<Preferences>>({
     key: 'hymnal-preferences',
     defaultValue: defaults,
     getInitialValueInEffect: false,
   });
+  // Keep saved choices when a new preference is added.
+  const settings = { ...defaults, ...stored };
   const { setColorScheme } = useMantineColorScheme();
   const libraryDark = useComputedColorScheme('light') === 'dark';
   const change = (patch: Partial<Preferences>) => save({ ...settings, ...patch });

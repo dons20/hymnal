@@ -1,3 +1,5 @@
+@use 'backgrounds';
+
 :root {
   --body-font: 'Atkinson Hyperlegible Next Variable', sans-serif;
   --header-font: 'Besley Variable', serif;
@@ -194,6 +196,8 @@ body,
 .library {
   --book-width: min(100%, 880px);
   --inset: min(4cqw, 52px);
+  isolation: isolate;
+  position: relative;
   background: var(--canvas);
   display: flex;
   flex-direction: column;

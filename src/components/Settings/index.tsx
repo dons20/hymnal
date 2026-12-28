@@ -12,7 +12,7 @@ import {
 import Dialog from '@/components/Dialog';
 import { refreshSongs } from '@/helpers';
 import { useMainContext } from '@/utils/context';
-import { fonts, usePreferences } from './usePreferences';
+import { backgrounds, fonts, usePreferences } from './usePreferences';
 
 function ThemeButton({
   label,
@@ -89,6 +89,7 @@ export default function Settings({
   const {
     font,
     display,
+    background,
     scale,
     libraryDark,
     projectionLight,
@@ -146,6 +147,21 @@ export default function Settings({
           </button>
         </div>
       </div>
+      {!presenting && (
+        <label className="background-choice">
+          Library background
+          <select
+            value={background}
+            onChange={(e) => change({ background: e.target.value as keyof typeof backgrounds })}
+          >
+            {Object.entries(backgrounds).map(([id, name]) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <ThemeButton label="Library" dark={libraryDark} toggle={toggleLibrary} />
       <ThemeButton label="Projection" dark={!projectionLight} toggle={toggleProjection} />
       {!presenting && <AppOptions />}

@@ -10,6 +10,8 @@ On the homepage, type a hymn number and press Enter to open it. Search by title 
 
 In the index, press Enter to open the first result. Use the heart to save a favourite on this device. Settings lets you choose fonts, text size and separate themes for reading and projection. The **App and offline storage** section includes the song cache and any available install or update actions.
 
+On wide screens, use **Settings → Library background** to choose Music (the default), Endpapers, Stained glass or Plain. The artwork stays still beside the songs and fades away on smaller screens. Your choice is saved on this device and has no effect on the homepage or projection.
+
 ## Presenting
 
 Select the projection screen icon in the library or **Present** in the reader. The app requests full screen when the browser allows it. To reveal the controls, pause the pointer at the bottom, tap the chevron or press Tab. On a mirrored display, the congregation can also see the controls and search.
@@ -30,6 +32,8 @@ Each segment at the top represents one verse or chorus. The vertical indicator o
 ## Screenshots
 
 ![Hymns for All Times homepage](./promo/desktop-home-light.png)
+
+[Music](./promo/desktop-reader-light.png) · [Endpapers](./promo/desktop-endpapers.png) · [Stained glass](./promo/desktop-stained-glass.png)
 
 <details>
 <summary>Browse desktop and mobile screenshots</summary>

@@ -1,0 +1,134 @@
+// The page background and its setting are only useful with room beside the book.
+.hymnal dialog label.background-choice {
+  display: none;
+}
+
+@media (width > 1060px) and (forced-colors: none) {
+  .hymnal dialog label.background-choice {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    select {
+      margin: 0;
+      width: auto;
+      min-width: 136px;
+      padding-block: 8px;
+    }
+  }
+
+  @media (height < 760px) {
+    .hymnal dialog:has(.background-choice) {
+      padding-block: 14px;
+      label {
+        margin-top: 9px;
+      }
+    }
+  }
+
+  [data-background='plain'] .margins {
+    display: none;
+  }
+
+  .margins {
+    --side: calc((100% - var(--book-width)) / 2);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: clip;
+    pointer-events: none;
+    opacity: 0.65;
+    @media (width < 1280px) {
+      opacity: 0.3;
+    }
+    @supports (opacity: calc(1px / 1px)) {
+      opacity: clamp(0, (100cqw - 1060px) / 300px * 0.65, 0.65);
+    }
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: var(--side);
+      height: 100%;
+      background: var(--art) no-repeat;
+    }
+    &::after {
+      left: auto;
+      right: 0;
+    }
+  }
+
+  // Keep each SVG as one cacheable file. The #night fragment selects its
+  // dark palette even when the library and the operating system disagree.
+  [data-background='music'] .margins {
+    --art: url('./img/music.svg?no-inline');
+    background:
+      radial-gradient(ellipse 38% 75% at 0% 15%, #fcfcffba, transparent 92%),
+      radial-gradient(ellipse 48% 75% at 100% 80%, #fff8e9c2, transparent 83%),
+      linear-gradient(32deg, #c2d9ef, #e3eff9 30%, #eaf1fa 55%, #c0d9f2);
+
+    [data-theme='night'] & {
+      --art: url('./img/music.svg?no-inline#night');
+      background:
+        radial-gradient(ellipse 50% 84% at 0% 83%, #233243, transparent 88%),
+        radial-gradient(ellipse 51% 86% at 100% 8%, #243142, transparent 81%),
+        linear-gradient(17deg, #13151a, #141416 68%, #181a1f);
+    }
+    &::before,
+    &::after {
+      background-size: max(200%, 600px) 100%;
+      mask-image: linear-gradient(to right, black, #000e 55%, transparent);
+    }
+    &::after {
+      background-position: right;
+      mask-image: linear-gradient(to left, black, #000e 55%, transparent);
+    }
+  }
+
+  [data-background='paper'] .margins {
+    --art: url('./img/endpapers.svg?no-inline');
+    background: linear-gradient(90deg, #a8884f16, transparent 11% 89%, #a8884f16), #f4efe5;
+    [data-theme='night'] & {
+      --art: url('./img/endpapers.svg?no-inline#night');
+      background-color: #1d1b19;
+    }
+    &::before,
+    &::after {
+      max-width: 470px;
+      background-size: 100% 100%;
+    }
+    &::after {
+      transform: scaleX(-1);
+    }
+  }
+
+  [data-background='glass'] .margins {
+    --art: url('./img/stained-glass.svg?no-inline');
+    background:
+      radial-gradient(ellipse 45% 75% at 100% 80%, #f4e3c8, transparent 75%),
+      radial-gradient(ellipse 46% 65% at 0% 10%, #d6e5ee, transparent 80%),
+      linear-gradient(30deg, #e8efef, #f7f5ef 56%, #e3edf7);
+    [data-theme='night'] & {
+      --art: url('./img/stained-glass.svg?no-inline#night');
+      background:
+        radial-gradient(ellipse 42% 64% at 96% 82%, #352920, transparent 90%),
+        radial-gradient(ellipse 45% 80% at 0% 15%, #1e343f, transparent 78%),
+        linear-gradient(20deg, #18181a, #17161a);
+    }
+    &::before,
+    &::after {
+      max-width: 512px;
+      height: auto;
+      aspect-ratio: 350 / 660;
+      background-size: contain;
+    }
+    &::before {
+      top: 23%;
+      transform: translateY(-50%);
+    }
+    &::after {
+      bottom: 15%;
+      transform: translateY(50%) rotate(180deg);
+    }
+  }
+}

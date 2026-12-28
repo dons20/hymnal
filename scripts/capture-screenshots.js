@@ -69,11 +69,28 @@ async function capture(browser, mobile) {
   await activate(page.getByRole('link', { name: /23 My Hope/ }));
   await shot('reader-light');
   await activate(button('Settings'));
+  const background = page.getByLabel('Library background');
+  assert.equal(await background.isVisible(), !mobile);
+  if (!mobile) assert.equal(await background.inputValue(), 'music');
   await shot('settings-light');
   await activate(button('Library dark mode'));
   await shot('settings');
   await activate(button('Done'));
   await shot('reader-dark');
+  if (!mobile) {
+    async function setBackground(value, dark) {
+      await button('Settings').click();
+      await background.selectOption(value);
+      const theme = button('Library dark mode');
+      if ((await theme.getAttribute('aria-pressed')) !== String(dark)) await theme.click();
+      await button('Done').click();
+    }
+    await setBackground('glass', true);
+    await shot('stained-glass');
+    await setBackground('paper', false);
+    await shot('endpapers');
+    await setBackground('music', true);
+  }
   await activate(page.getByRole('link', { name: 'Favourites' }));
   await shot('favourites');
   await activate(page.getByRole('link', { name: 'Hymns for All Times' }));
@@ -95,6 +112,7 @@ async function capture(browser, mobile) {
   await activate(button('Show presentation controls'));
   await shot('controls');
   await activate(button('Settings'));
+  assert.equal(await background.count(), 0);
   await shot('projection-settings');
   await activate(button('Done'));
   await page.keyboard.press('n');

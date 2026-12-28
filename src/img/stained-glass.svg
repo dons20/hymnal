@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="night" viewBox="0 0 350 660" fill="none" stroke-width="1.85" stroke-linejoin="round">
+  <style>
+    :root { --blue: #98c4ea; --gold: #eaca84; --green: #99c6bd; --violet: #b1b0d2; stroke: #6989a7; opacity: .6 }
+    :target { --blue: #5f88a9; --gold: #db9a59; --green: #569993; --violet: #7976aa; stroke: #cebb96; opacity: .48 }
+  </style>
+  <defs>
+    <g id="rim">
+      <path d="M-25 -292L0 -318L25 -292Z" fill="currentColor" fill-opacity=".35"/>
+      <path d="M0 -318L26 -292L28 -317Z" fill-opacity=".45"/>
+    </g>
+    <g id="petal">
+      <path d="M-16 -68L-55 -205Q-58 -247 0 -285Q58 -247 55 -205L16 -68Z" fill="currentColor" fill-opacity=".27"/>
+      <path d="M0 -72Q-25 -160 0 -203Q25 -160 0 -72Z" fill-opacity=".48"/>
+      <path d="M-20 -88L-46 -201Q-23 -193 -15 -162Q-8 -148 -20 -88Z M20 -88L46 -201Q23 -193 15 -162Q8 -148 20 -88Z" fill="currentColor" fill-opacity=".38"/>
+      <path d="M0 -269Q30 -249 13 -234Q40 -229 25 -207Q15 -195 0 -215Q-15 -195 -25 -207Q-40 -229 -13 -234Q-30 -249 0 -269Z" fill="var(--blue)" fill-opacity=".5"/>
+      <circle cy="-233" r="7" fill="var(--gold)" fill-opacity=".8"/>
+      <g transform="rotate(15)">
+        <path d="M0 -216Q-7 -257 -31 -276Q0 -300 31 -276Q7 -257 0 -216Z" fill="var(--green)" fill-opacity=".26"/>
+        <path d="M0 -248L-10 -268L0 -280L10 -268Z" fill="var(--gold)" fill-opacity=".57"/>
+      </g>
+      <use href="#rim" color="var(--violet)" fill="var(--gold)"/>
+      <use href="#rim" transform="rotate(10)" color="var(--green)" fill="var(--blue)"/>
+      <use href="#rim" transform="rotate(20)" color="var(--violet)" fill="var(--blue)"/>
+    </g>
+    <g id="quarter">
+      <use href="#petal" color="var(--blue)" fill="var(--blue)"/>
+      <use href="#petal" transform="rotate(30)" color="var(--green)" fill="var(--gold)"/>
+      <use href="#petal" transform="rotate(60)" color="var(--violet)" fill="var(--blue)"/>
+      <path id="centre" d="M0 -14C-8 -29 -28 -41 0 -63C28 -41 8 -29 0 -14Z" fill-opacity=".5"/>
+    </g>
+  </defs>
+  <g transform="translate(-12 330) rotate(-3)">
+    <use href="#quarter" fill="var(--gold)"/>
+    <use href="#quarter" transform="rotate(90)" fill="var(--gold)"/>
+    <use href="#quarter" transform="rotate(180)" fill="var(--gold)"/>
+    <use href="#centre" transform="rotate(45)" fill="var(--blue)"/>
+    <use href="#centre" transform="rotate(135)" fill="var(--blue)"/>
+    <circle r="16"/>
+    <circle r="66"/>
+    <circle r="72"/>
+    <circle r="287" stroke-width="4"/>
+    <circle r="293"/>
+    <circle r="320"/>
+    <circle r="328"/>
+  </g>
+</svg>

@@ -12,6 +12,7 @@ import Home from '@/pages/Home';
 function LibraryLayout({ onSettings }: { onSettings: () => void }) {
   return (
     <>
+      <div className="margins" aria-hidden="true" />
       <Header onSettings={onSettings} />
       <div className="book">
         <Outlet />
@@ -83,7 +84,12 @@ export default function App() {
 
   return (
     <div className="hymnal" ref={ref} style={preferences.style} data-theme={theme}>
-      <div className="library" inert={!!presenting} aria-hidden={!!presenting}>
+      <div
+        className="library"
+        data-background={preferences.background}
+        inert={!!presenting}
+        aria-hidden={!!presenting}
+      >
         <Routes>
           <Route path="/" element={home} />
           <Route path="/home" element={home} />
