@@ -1,93 +1,26 @@
-import { Suspense } from 'react';
-import { screen, waitFor } from '@testing-library/react';
-import localforage from 'localforage';
-import { vi } from 'vitest';
-import { MantineProvider } from '@mantine/core';
+import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { SongsDB } from '@/data/songs';
-import { Providers, resizeWindow } from '@/helpers/tests';
-import { renderWithRouter } from '@/utils/tests';
-import App from './App';
+import { renderApp } from '@/helpers/tests';
 
-vi.mock('@/__mocks__/createMocks.ts');
-
-beforeAll(async () => {
-  const addEventListener = vi.fn();
-  const removeEventListener = vi.fn();
-  vi.spyOn(console, 'log').mockImplementation(() => {});
-
-  Object.defineProperty(window, 'screen', {
-    value: {
-      orientation: {
-        addEventListener,
-        removeEventListener,
-      },
-    },
-    writable: true,
+describe('Library routes', () => {
+  it.each(['/', '/home', '/songs', '/songs/index'])('opens the index at %s', (path) => {
+    renderApp(path);
+    expect(screen.getByRole('list')).toBeInTheDocument();
+    expect(screen.getByText('5 hymns')).toBeInTheDocument();
   });
-  // jsdom stub
-  // @ts-ignore
-  window.scrollTo = vi.fn();
-});
-
-afterEach(() => {
-  localforage.clear();
-});
-
-describe('#App', () => {
-  it('renders without crashing', async () => {
-    const songs = SongsDB;
-    const favourites: Song[] = [];
-    const spyConfig = vi.spyOn(localforage, 'config');
-    const spyCreateInstance = vi.spyOn(localforage, 'createInstance');
-    await waitFor(() => {
-      expect(spyConfig).toBeTruthy();
-    });
-    await waitFor(() => {
-      expect(spyCreateInstance).toBeTruthy();
-    });
-    vi.spyOn(console, 'warn').mockImplementation(() => {});
-
-    const { asFragment } = renderWithRouter(
-      <MantineProvider defaultColorScheme="light">
-        <Suspense fallback="">
-          <Providers value={{ favourites, songs }}>
-            <App />
-          </Providers>
-        </Suspense>
-      </MantineProvider>
-    );
-
-    expect(asFragment()).toMatchSnapshot();
+  it('supports old search links and returns to the same results from the reader', async () => {
+    const user = userEvent.setup();
+    renderApp('/search?query=2');
+    expect(screen.getByRole('searchbox')).toHaveValue('2');
+    await user.click(screen.getByText(SongsDB[1].title));
+    expect(screen.getByRole('heading')).toHaveTextContent(SongsDB[1].title);
+    await user.click(screen.getByRole('button', { name: 'Hymns' }));
+    expect(screen.getByRole('searchbox')).toHaveValue('2');
+    expect(screen.getAllByRole('listitem')).toHaveLength(1);
   });
-});
-
-describe('#AppTest', () => {
-  it.skip('handles device rotations', async () => {
-    const spyConfig = vi.spyOn(localforage, 'config');
-    const spyCreateInstance = vi.spyOn(localforage, 'createInstance');
-    // vi.spyOn(window, "addEventListener").mockImplementation(() => {});
-
-    await waitFor(() => {
-      expect(spyConfig).toBeTruthy();
-    });
-    await waitFor(() => {
-      expect(spyCreateInstance).toBeTruthy();
-    });
-
-    renderWithRouter(
-      <MantineProvider defaultColorScheme="light">
-        <Suspense fallback="">
-          <App />
-        </Suspense>
-      </MantineProvider>,
-      { route: '/home' }
-    );
-
-    // expect(window.addEventListener).toHaveBeenCalledWith(< String, typeof Function, typeof {} > "");
-    resizeWindow(500, 800);
-    const container = screen.getByTestId('homeWrapper');
-    await waitFor(() => {
-      expect(container).toBeInTheDocument();
-    });
+  it('redirects invalid hymn links to the library', () => {
+    renderApp('/song/invalid');
+    expect(screen.getByText('5 hymns')).toBeInTheDocument();
   });
 });

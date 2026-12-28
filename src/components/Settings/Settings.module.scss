@@ -1,0 +1,30 @@
+.control,
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.control {
+  margin-top: 14px;
+  font-size: 16px;
+}
+.stepper {
+  border: 1px solid var(--edge);
+  background: var(--field);
+  border-radius: 9px;
+  output {
+    width: 50px;
+    text-align: center;
+  }
+}
+.options {
+  font-size: 16px;
+  color: var(--sub);
+  margin-top: 18px;
+  summary {
+    cursor: pointer;
+  }
+  button {
+    color: var(--blue);
+  }
+}

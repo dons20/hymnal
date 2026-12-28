@@ -13,7 +13,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,json,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,json,webmanifest,woff2}'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/_/, /\/[^/?]+\.[^/]+$/],
         // Only apply runtime caching, skip precaching in development
@@ -21,28 +21,6 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-cache',
-              expiration: {
-                maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 365,
-              },
-            },
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'gstatic-fonts-cache',
-              expiration: {
-                maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 365,
-              },
-            },
-          },
           {
             urlPattern: /\.(?:png|jpg|jpeg|svg|gif|webp|ico)$/,
             handler: 'CacheFirst',
@@ -147,7 +125,6 @@ export default defineConfig({
           if (
             id.includes('@mantine/core') ||
             id.includes('@mantine/hooks') ||
-            id.includes('@mantine/modals') ||
             id.includes('@mantine/notifications')
           ) {
             return '02-mantine-all'; // Single Mantine chunk
@@ -159,7 +136,7 @@ export default defineConfig({
           }
 
           // Icons (may depend on React)
-          if (id.includes('@tabler/icons-react') || id.includes('react-icons')) {
+          if (id.includes('@tabler/icons-react')) {
             return '04-icons';
           }
 
@@ -167,16 +144,14 @@ export default defineConfig({
           if (
             id.includes('classnames') ||
             id.includes('focus-visible') ||
-            id.includes('use-debounce') ||
             id.includes('react-intersection-observer') ||
-            id.includes('react-window') ||
             id.includes('@dr.pogodin/react-helmet')
           ) {
             return '05-utils';
           }
 
           // Data libraries (independent)
-          if (id.includes('fuse.js') || id.includes('localforage')) {
+          if (id.includes('localforage')) {
             return '06-data-libs';
           }
 

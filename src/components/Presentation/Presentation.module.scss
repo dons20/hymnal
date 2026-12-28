@@ -1,0 +1,300 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  outline: none;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  cursor: pointer;
+  padding: max(4cqh, env(safe-area-inset-top)) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  &[data-still='true'] {
+    cursor: none;
+  }
+  &[inert] {
+    visibility: hidden;
+  }
+}
+
+.pane {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  position: relative;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  outline: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  &[data-above='true'] {
+    mask-image: linear-gradient(transparent, #000 6%);
+  }
+  &[data-below='true'] {
+    mask-image: linear-gradient(#000 94%, transparent);
+  }
+  &[data-above='true'][data-below='true'] {
+    mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
+  }
+}
+.position {
+  position: absolute;
+  grid-row: 1/2;
+  inset: 1% 1.15% 1% auto;
+  pointer-events: none;
+  width: clamp(4px, 0.62cqw, 11px);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--sub) 30%, var(--bg));
+  span {
+    position: absolute;
+    inset-inline: 0;
+    border-radius: inherit;
+    background: var(--blue);
+  }
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background: GrayText;
+    span {
+      background: Highlight;
+    }
+  }
+}
+.paper {
+  font: var(--weight) 32px/1.34 var(--reading);
+  width: fit-content;
+  max-width: 92%;
+  margin: auto;
+  letter-spacing: 0.001em;
+  overflow-wrap: anywhere;
+  &[data-paired='true'] {
+    width: 94%;
+  }
+}
+.line {
+  padding-left: 0.8em;
+  text-indent: -0.8em;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+.exchange {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--slot, 0px);
+  padding: 0.42em 0;
+  & + & {
+    border-top: clamp(1px, 0.15cqw, 4px) solid color-mix(in srgb, var(--sub) 48%, transparent);
+  }
+}
+.part {
+  display: grid;
+  grid-template-columns: 1.3em minmax(0, 1fr);
+  gap: 0.34em;
+  align-items: baseline;
+  & + & {
+    margin-top: 0.2em;
+  }
+  > span {
+    font-size: 0.79em;
+    font-weight: 700;
+    text-align: center;
+    color: var(--blue);
+  }
+  &[data-answer='true'] {
+    .line {
+      color: color-mix(in srgb, var(--ink) 78%, var(--answer));
+    }
+    > span {
+      color: var(--answer);
+    }
+  }
+}
+.metadata {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 4%;
+  font-size: clamp(15px, 1.7cqw, 32px);
+  color: var(--sub);
+  gap: 0.65em;
+  height: clamp(40px, 7.8cqh, 100px);
+  line-height: 1.2;
+  strong {
+    font: 700 1.4em/1 var(--header-font);
+    color: var(--ink);
+  }
+  .cue {
+    color: var(--blue);
+    padding: 0;
+    min-width: 30px;
+    min-height: 30px;
+    svg {
+      width: 1.4em;
+      height: 1.4em;
+    }
+  }
+}
+.name {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.caption {
+  font-weight: 500;
+  margin-left: auto;
+  flex: none;
+}
+
+.dock,
+.reveal {
+  grid-area: 3/1;
+  &[inert] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0.18s;
+  }
+}
+.stage .reveal {
+  min-height: 0;
+  background: transparent;
+  color: var(--sub);
+  span {
+    border-radius: 40px;
+    background: color-mix(in srgb, var(--sub) 14%, transparent);
+    padding: 1px 16px;
+  }
+  &:hover span,
+  &:focus-visible span {
+    background: var(--stroke);
+    color: var(--ink);
+  }
+}
+.dock {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  background: color-mix(in srgb, var(--hover) 74%, var(--bg));
+  height: clamp(54px, 9cqh, 80px);
+  padding: 0 2%;
+  gap: 6px;
+  cursor: default;
+  button {
+    color: var(--sub);
+    font-size: 18px;
+    &:hover:not(:disabled) {
+      color: var(--ink);
+      background: var(--stroke);
+    }
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+  > button:first-child {
+    margin-right: clamp(0px, calc(40cqw - 320px), 96px);
+  }
+  > button:nth-child(2) {
+    margin-left: auto;
+  }
+  > nav + button {
+    margin-right: auto;
+  }
+}
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  button[data-chorus='true']:not([aria-current]) {
+    color: var(--blue);
+    font-size: 16px;
+  }
+  button[aria-current],
+  button[aria-current]:hover:not(:disabled) {
+    color: var(--bg);
+    background: var(--ink);
+    &:focus-visible {
+      outline-color: var(--bg);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .dock {
+    gap: 2px;
+    button {
+      min-width: 36px;
+      min-height: 38px;
+      padding: 4px;
+    }
+  }
+}
+@media (max-width: 580px) {
+  .metadata {
+    font-size: 13px;
+    gap: 6px;
+    height: 46px;
+  }
+  .caption {
+    max-width: 36%;
+    text-align: right;
+  }
+  .name {
+    white-space: normal;
+    line-height: 1.1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+}
+@media (max-width: 580px) and (min-height: 421px) {
+  .dock {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto auto auto;
+    grid-template-rows: 37px 42px;
+    height: 82px;
+    column-gap: 4px;
+    padding: 0 9px;
+    > button {
+      width: 38px;
+      font-size: 16px;
+    }
+    > button:first-child,
+    > button:nth-child(2),
+    > nav + button {
+      margin: 0;
+    }
+    > nav + button {
+      justify-self: start;
+    }
+  }
+  .tabs {
+    grid-column: 1/-1;
+    grid-row: 1;
+    gap: 0;
+    justify-content: safe center;
+    button {
+      flex: 0 0 34px;
+      min-width: 32px;
+      min-height: 32px;
+      font-size: 16px;
+    }
+  }
+}
+@container (max-height:420px) {
+  .stage {
+    padding-top: 1cqh;
+  }
+  .metadata {
+    height: 34px;
+  }
+  .dock {
+    height: 43px;
+  }
+}

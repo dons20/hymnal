@@ -1,90 +1,101 @@
-import { lazy, useEffect } from 'react';
-import styles from './App.module.scss';
-import { Navigate, Route, Routes, useLocation } from 'react-router';
-import { Container, useMantineColorScheme } from '@mantine/core';
-import withSuspense from '@/helpers/withSuspense';
-import { useMainContext } from '@/utils/context';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router';
+import { useFullscreenElement, useWindowEvent } from '@mantine/hooks';
+import Header from '@/components/Header';
+import Presentation from '@/components/Presentation';
+import Settings from '@/components/Settings';
+import { usePreferences } from '@/components/Settings/usePreferences';
+import SongDisplay from '@/components/Songs/SongDisplay';
+import SongList from '@/components/Songs/SongList';
 
-const HomeImport = lazy(() => import('@/pages/Home'));
-const SongsImport = lazy(() => import('@/pages/Songs'));
-const SongDisplayImport = lazy(() => import('@/components/Songs/SongDisplay'));
-const SearchImport = lazy(() => import('@/pages/Search'));
-const LoaderImport = lazy(() => import('@/components/Loader'));
-const HeaderImport = lazy(() => import('@/components/Header'));
-const PictureHeaderImport = lazy(() => import('@/components/PictureHeader'));
-
-const Home = withSuspense<typeof HomeImport>(HomeImport);
-const Songs = withSuspense<typeof SongsImport>(SongsImport);
-const SongDisplay = withSuspense<typeof SongDisplayImport>(SongDisplayImport);
-const Search = withSuspense<typeof SearchImport>(SearchImport);
-const Loader = withSuspense<typeof LoaderImport, null>(LoaderImport, null);
-const Header = withSuspense<typeof HeaderImport, null>(HeaderImport, null);
-const PictureHeader = withSuspense<typeof PictureHeaderImport, null>(PictureHeaderImport, null);
-
-const ScrollRestoration = () => {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
-};
-
-function App() {
-  const { colorScheme } = useMantineColorScheme();
-  const isDark = colorScheme === 'dark';
-  const { songs, dispatch } = useMainContext();
+export default function App() {
+  const preferences = usePreferences();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [presenting, setPresenting] = useState<Song | null>(null);
+  const { ref, fullscreen, toggle } = useFullscreenElement<HTMLDivElement>();
+  const trigger = useRef<HTMLElement | null>(null);
+  const listScroll = useRef({ key: '', top: 0 });
   const location = useLocation();
-  // const notSongListPage = !window.location.pathname.includes("/songs/index");
-  const notSongListPage = true;
+  const navigate = useNavigate();
 
-  // Check if we're on the homepage
-  const isHomePage = location.pathname === '/' || location.pathname === '/home';
+  // The request must happen within the original tap, including on mobile.
+  function toggleFullscreen() {
+    // Embedded viewers may disallow fullscreen. The stage still fills the viewport.
+    toggle().catch(() => {});
+  }
 
-  useEffect(() => {
-    const handleOrientationChange = () => {
-      dispatch({ type: 'setWidth', payload: document.body.getBoundingClientRect().width });
-    };
+  function present(song: Song) {
+    trigger.current = document.activeElement as HTMLElement;
+    setPresenting(song);
+    if (!fullscreen) toggleFullscreen();
+  }
 
-    window.screen.orientation.addEventListener('change', handleOrientationChange, {
-      capture: false,
-      passive: true,
-    });
-    return function cleanup() {
-      window.screen.orientation.removeEventListener('change', handleOrientationChange);
-    };
-  }, [dispatch]);
+  function leave(song?: Song) {
+    if (fullscreen) toggleFullscreen();
+    setPresenting(null);
+    setSettingsOpen(false);
+    if (song && presenting?.number !== song.number && /^\/songs?\/\d+/.test(location.pathname)) {
+      navigate(`/song/${song.number}`, { replace: true, state: location.state });
+    }
+  }
+
+  useWindowEvent('popstate', () => {
+    if (presenting || settingsOpen) leave();
+  });
+
+  useLayoutEffect(() => {
+    if (!presenting) {
+      trigger.current?.focus({ preventScroll: true });
+      trigger.current = null;
+    }
+  }, [presenting]);
+
+  const openSettings = () => setSettingsOpen(true);
+  const list = <SongList key={location.pathname} onPresent={present} scroll={listScroll} />;
+  const reader = <SongDisplay onPresent={present} />;
+  const theme = presenting
+    ? preferences.projectionLight
+      ? 'light'
+      : 'projection'
+    : preferences.libraryDark
+      ? 'night'
+      : 'light';
 
   return (
-    <Container className={styles.root} fluid>
-      <Container component="section" className={styles.app_body} fluid>
-        {!isHomePage && <Header />}
-        <ScrollRestoration />
-        <Container
-          component="main"
-          className={`${styles.app_inner} ${notSongListPage ? styles.app_inner_mobile : ''}`}
-          bg={!isHomePage && isDark ? 'gray.8' : !isHomePage ? 'gray.2' : undefined}
-          p={0}
-          fluid
-        >
-          {!isHomePage && <PictureHeader />}
-
-          <div className={!isHomePage ? styles.wrapper : undefined}>
-            <Routes>
-              <Route path="home" element={<Home />} />
-              <Route path="songs/*" element={songs.length > 1 ? <Songs /> : <Loader />} />
-              <Route
-                path="song/:songID"
-                element={songs.length > 1 ? <SongDisplay /> : <Loader />}
-              />
-              <Route path="search/*" element={<Search />} />
-              <Route path="favourites/*" element={<Navigate to="/songs/favourites" replace />} />
-              <Route path="/" element={<Navigate to="/home" replace />} />
-            </Routes>
-          </div>
-        </Container>
-      </Container>
-    </Container>
+    <div className="hymnal" ref={ref} style={preferences.style} data-theme={theme}>
+      <div className="library" inert={!!presenting} aria-hidden={!!presenting}>
+        <Header onSettings={openSettings} />
+        <Routes>
+          <Route path="/" element={list} />
+          <Route path="/home" element={list} />
+          <Route path="/songs" element={list} />
+          <Route path="/songs/index" element={list} />
+          <Route path="/songs/favourites" element={list} />
+          <Route path="/favourites/*" element={<Navigate to="/songs/favourites" replace />} />
+          <Route path="/search/*" element={list} />
+          <Route path="/song/:songID" element={reader} />
+          <Route path="/songs/:songID" element={reader} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
+      {presenting && (
+        <Presentation
+          initialSong={presenting}
+          preferences={preferences}
+          fullscreen={fullscreen}
+          toggleFullscreen={toggleFullscreen}
+          onSettings={openSettings}
+          settingsOpen={settingsOpen}
+          onLeave={leave}
+        />
+      )}
+      {settingsOpen && (
+        <Settings
+          preferences={preferences}
+          presenting={!!presenting}
+          onClose={() => setSettingsOpen(false)}
+        />
+      )}
+    </div>
   );
 }
-
-export default App;

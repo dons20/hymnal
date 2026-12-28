@@ -1,6 +1,6 @@
 {
   "name": "hymnal",
-  "version": "2.1.3",
+  "version": "3.0.0",
   "private": true,
   "scripts": {
     "dev": "vite",
@@ -30,23 +30,20 @@
   },
   "dependencies": {
     "@dr.pogodin/react-helmet": "^3.2.2",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource-variable/besley": "^6.0.0",
     "@mantine/core": "9.4.0",
     "@mantine/hooks": "9.4.0",
-    "@mantine/modals": "9.4.0",
     "@mantine/notifications": "9.4.0",
     "@tabler/icons-react": "^3.44.0",
     "classnames": "2.5.1",
     "focus-visible": "5.2.1",
-    "fuse.js": "7.4.2",
     "localforage": "1.10.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "react-icons": "5.6.0",
     "react-intersection-observer": "^10.0.3",
     "react-router": "^8.0.1",
-    "react-window": "^2.2.7",
-    "sass": "^1.101.0",
-    "use-debounce": "^10.1.1"
+    "sass": "^1.101.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",

@@ -1,0 +1,62 @@
+.header {
+  border-bottom: 1px solid var(--stroke);
+  background: var(--raised);
+
+  > div {
+    display: flex;
+    align-items: center;
+    width: min(100%, 1160px);
+    padding: 12px 4%;
+    margin: auto;
+    gap: 8px;
+  }
+}
+.header .brand {
+  margin-right: auto;
+  padding: 0;
+  gap: 11px;
+  color: var(--title);
+  font: 700 21px/1.1 var(--header-font);
+  letter-spacing: -0.65px;
+  svg {
+    width: 29px;
+    height: 29px;
+    color: var(--accent);
+  }
+  &:hover {
+    background: transparent;
+    color: var(--blue);
+  }
+}
+
+.favourites {
+  padding-inline: 16px;
+  &[aria-current] svg {
+    fill: currentColor;
+  }
+  &:hover,
+  &[aria-current] {
+    color: var(--heart);
+    background: var(--heart-bg);
+  }
+}
+
+@media (max-width: 580px) {
+  .header > div {
+    gap: 0;
+    padding-block: 6px;
+  }
+  .header .brand {
+    font-size: clamp(14px, 4.4vw, 17px);
+    gap: 6px;
+    svg {
+      width: 22px;
+    }
+  }
+  .favourites {
+    padding-inline: 8px;
+    span {
+      display: none;
+    }
+  }
+}
