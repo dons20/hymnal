@@ -26,14 +26,14 @@ function ResultRow({
   query,
   onPresent,
   chooser,
-  saved,
+  backLabel,
 }: {
   song: Song;
   line?: string;
   query: string;
   onPresent: (song: Song) => void;
   chooser: boolean;
-  saved: boolean;
+  backLabel: string;
 }) {
   const label = `Present hymn ${song.number}`;
   const content = (
@@ -54,11 +54,7 @@ function ResultRow({
         </button>
       ) : (
         <>
-          <Link
-            className={styles.open}
-            to={`/song/${song.number}`}
-            state={{ fromList: true, saved }}
-          >
+          <Link className={styles.open} to={`/song/${song.number}`} state={{ backLabel }}>
             {content}
           </Link>
           <button
@@ -89,6 +85,7 @@ export default function Results({
   query,
   saved,
   chooser = false,
+  home = false,
   onPresent,
   onClear,
 }: {
@@ -97,6 +94,7 @@ export default function Results({
   query: string;
   saved: boolean;
   chooser?: boolean;
+  home?: boolean;
   onPresent: (song: Song) => void;
   onClear: () => void;
 }) {
@@ -105,7 +103,7 @@ export default function Results({
   const empty = saved && !favourites.length;
   return (
     <ul
-      className={`scroller ${styles.results}`}
+      className={home ? styles.results : `scroller ${styles.results}`}
       ref={ref}
       aria-label={saved ? 'Favourites' : 'Hymns'}
     >
@@ -115,7 +113,7 @@ export default function Results({
           song={song}
           line={line}
           query={query}
-          saved={saved}
+          backLabel={home ? 'Home' : saved ? 'Favourites' : 'Hymns'}
           chooser={chooser}
           onPresent={onPresent}
         />

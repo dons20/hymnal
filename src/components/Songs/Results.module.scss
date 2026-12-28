@@ -43,7 +43,7 @@
   border-bottom: 1px solid var(--stroke);
   gap: 4px;
   &:hover {
-    background: var(--raised);
+    background: var(--row-hover);
   }
   & > button {
     min-width: 44px;

@@ -16,17 +16,24 @@ body,
   --sub: #4d6382;
   --blue: #114fa7;
   --stroke: #d6dfeb;
-  --edge: #8091aa;
+  --edge: #6d7f97;
   --hover: #eaf2ff;
   --heart: #b12c56;
   --heart-bg: #ffedf2;
   --hot: #fff;
   --answer: #954313;
-  --sheet: var(--bg);
-  --page: var(--bg);
-  --raised: var(--bg);
-  --field: var(--bg);
-  --accent: var(--blue);
+  --canvas: #e8eef6;
+  --sheet: #fff;
+  --page: #fff;
+  --raised: #f8fafd;
+  --field: #f0f4fa;
+  --accent: #895718;
+  --refrain: #fff5e4;
+  --mark-bg: #ffedc8;
+  --mark: #674311;
+  --shadow: 0 4px 32px #16386412;
+  --band: #f2f6fb;
+  --row-hover: #edf4ff;
   --title: var(--ink);
   --lyrics: var(--ink);
   --scrollbar: var(--edge);
@@ -42,8 +49,12 @@ body,
   overflow: hidden;
   container-type: size;
 
-  &[data-theme='night'] {
+  &[data-theme='night'],
+  &[data-theme='projection'] :is(dialog, .panel) {
     --bg: #141416;
+    --canvas: var(--bg);
+    --band: var(--sheet);
+    --row-hover: var(--raised);
     --sheet: #1d1d20;
     --page: #202023;
     --raised: #27272b;
@@ -71,6 +82,11 @@ body,
 
   &[data-theme='projection'] {
     --bg: #0a2147;
+    --raised: var(--bg);
+    --field: var(--bg);
+    --accent: #ffd995;
+    --mark-bg: #483923;
+    --mark: #ffe0a6;
     --ink: #fff;
     --sub: #c0d3f1;
     --blue: #a9d3ff;
@@ -176,6 +192,7 @@ body,
   }
 }
 .library {
+  background: var(--canvas);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -232,12 +249,32 @@ body,
     padding: 10px;
   }
 }
-.hymnal[data-theme='night'] dialog {
+.hymnal:is([data-theme='night'], [data-theme='projection']) dialog {
   border-color: #515157;
   box-shadow: 0 16px 48px #0006;
   &::backdrop {
     background: #09090bb0;
   }
+}
+.hymnal .dialogHeading {
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--stroke);
+  h2 {
+    color: var(--title);
+  }
+}
+.hymnal[data-theme='projection'] dialog {
+  border-top: 3px solid var(--accent);
+  &::backdrop {
+    background: #020c2099;
+  }
+}
+.hymnal .panel {
+  color: var(--ink);
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
 }
 // Toast notifications must never cover projected lyrics.
 body:has(.library[inert]) .mantine-Notifications-root {

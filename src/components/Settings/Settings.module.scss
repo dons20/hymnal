@@ -18,13 +18,22 @@
   }
 }
 .options {
-  font-size: 16px;
-  color: var(--sub);
   margin-top: 18px;
-  summary {
-    cursor: pointer;
+  padding: 14px 0 4px;
+  border-block: 1px solid var(--stroke);
+  h3 {
+    font: 600 17px/1.4 var(--body-font);
+    margin: 0 0 4px;
+    color: var(--title);
   }
   button {
     color: var(--blue);
+    font-size: 16px;
+    width: 100%;
+    justify-content: start;
+    gap: 10px;
+    svg {
+      width: 19px;
+    }
   }
 }

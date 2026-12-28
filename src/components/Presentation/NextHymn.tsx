@@ -41,7 +41,7 @@ function Lookup({
     list.current!.scrollTop = 0;
   }, [query, saved]);
   return (
-    <div className={styles.lookup}>
+    <div className={`panel ${styles.lookup}`}>
       <div className={styles.tools}>
         <button type="button" title="Number entry" aria-label="Number entry" onClick={onBack}>
           <IconArrowLeft />
@@ -140,7 +140,7 @@ export default function NextHymn({ song, onResume, onLeave, onStart }: Props) {
         <Lookup initial={value} onBack={() => setBrowsing(false)} onStart={onStart} />
       ) : (
         <div className={styles.board}>
-          <div>
+          <div className={styles.entry}>
             <h1>Next hymn</h1>
             <SearchBox
               ref={input}

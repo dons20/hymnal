@@ -6,7 +6,9 @@ Hymns for All Times is an offline-capable hymnal built with React, TypeScript, M
 
 ## Finding and reading a hymn
 
-Type a number in the library to find one hymn, or search for a title or a phrase from the lyrics. Press Enter to open the first result. Use the heart to save a favourite on this device. Settings lets you choose the fonts, text size and separate themes for reading and projection.
+On the homepage, type a hymn number and press Enter to open it. Search by title or lyrics to preview up to four matches. Press Enter to see all matches in the index. Select **Hymns for All Times** to return home or **Index** to browse the full book.
+
+In the index, press Enter to open the first result. Use the heart to save a favourite on this device. Settings lets you choose fonts, text size and separate themes for reading and projection. The **App and offline storage** section includes the song cache and any available install or update actions.
 
 ## Presenting
 
@@ -23,13 +25,16 @@ Select the projector icon in the library or **Present** in the reader. The app r
 
 ## Screenshots
 
-![Hymn library](./promo/desktop-library-light.png)
+![Hymns for All Times homepage](./promo/desktop-home-light.png)
 
 <details>
 <summary>Browse desktop and mobile screenshots</summary>
 
 | View | Desktop | Mobile |
 | --- | --- | --- |
+| Home · Light | [View desktop](./promo/desktop-home-light.png) | [View mobile](./promo/mobile-home-light.png) |
+| Home · Dark | [View desktop](./promo/desktop-home-dark.png) | [View mobile](./promo/mobile-home-dark.png) |
+| Home search | [View desktop](./promo/desktop-home-search.png) | [View mobile](./promo/mobile-home-search.png) |
 | Library · Light | [View desktop](./promo/desktop-library-light.png) | [View mobile](./promo/mobile-library-light.png) |
 | Library · Dark | [View desktop](./promo/desktop-library-dark.png) | [View mobile](./promo/mobile-library-dark.png) |
 | Hymn number | [View desktop](./promo/desktop-number.png) | [View mobile](./promo/mobile-number.png) |
@@ -38,7 +43,8 @@ Select the projector icon in the library or **Present** in the reader. The app r
 | Favourites | [View desktop](./promo/desktop-favourites.png) | [View mobile](./promo/mobile-favourites.png) |
 | Reader · Light | [View desktop](./promo/desktop-reader-light.png) | [View mobile](./promo/mobile-reader-light.png) |
 | Reader · Dark | [View desktop](./promo/desktop-reader-dark.png) | [View mobile](./promo/mobile-reader-dark.png) |
-| Reading settings | [View desktop](./promo/desktop-settings.png) | [View mobile](./promo/mobile-settings.png) |
+| Settings · Light | [View desktop](./promo/desktop-settings-light.png) | [View mobile](./promo/mobile-settings-light.png) |
+| Settings · Dark | [View desktop](./promo/desktop-settings.png) | [View mobile](./promo/mobile-settings.png) |
 | Presentation settings | [View desktop](./promo/desktop-projection-settings.png) | [View mobile](./promo/mobile-projection-settings.png) |
 | Verse | [View desktop](./promo/desktop-verse.png) | [View mobile](./promo/mobile-verse.png) |
 | Projection · Light | [View desktop](./promo/desktop-projection-light.png) | [View mobile](./promo/mobile-projection-light.png) |

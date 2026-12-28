@@ -35,7 +35,7 @@ export default function SongDisplay({ onPresent }: { onPresent: (song: Song) => 
   const navigate = useNavigate();
   const song = songs.find((s) => s.number === Number(songID));
   function back() {
-    if (state?.fromList) navigate(-1);
+    if (state?.backLabel || state?.fromList) navigate(-1);
     else navigate('/songs/index');
   }
 
@@ -54,7 +54,7 @@ export default function SongDisplay({ onPresent }: { onPresent: (song: Song) => 
         <div className={styles.toolbar}>
           <button type="button" onClick={back}>
             <IconArrowLeft />
-            {state?.saved ? 'Favourites' : 'Hymns'}
+            {state?.backLabel ?? (state?.saved ? 'Favourites' : 'Hymns')}
           </button>
           <Favourite number={song.number} />
           <button type="button" className="primary" onClick={() => onPresent(song)}>

@@ -13,7 +13,7 @@ vi.mock('@/helpers', async (importOriginal) => ({
 describe('Hymn index', () => {
   it('matches exact numbers and clamps to the final hymn', async () => {
     const user = userEvent.setup();
-    renderApp();
+    renderApp('/songs/index');
     await user.keyboard('999');
     expect(screen.getByRole('searchbox')).toHaveValue('5');
     expect(screen.getAllByRole('listitem')).toHaveLength(1);
@@ -22,7 +22,7 @@ describe('Hymn index', () => {
   });
   it('applies letter filters, then clears them', async () => {
     const user = userEvent.setup();
-    renderApp();
+    renderApp('/songs/index');
     await user.click(screen.getByRole('button', { name: 'Filters' }));
     await user.selectOptions(screen.getByLabelText('Title starts with'), 'r');
     await user.click(screen.getByRole('button', { name: 'Apply' }));
@@ -33,7 +33,7 @@ describe('Hymn index', () => {
   });
   it('uses zero-based favourites in both the reader and index', async () => {
     const user = userEvent.setup();
-    renderApp();
+    renderApp('/songs/index');
     await user.click(screen.getByRole('button', { name: 'Favourite hymn 2' }));
     expect(saveFavourite).toHaveBeenCalledWith(1, true);
     await user.click(screen.getByRole('link', { name: 'Favourites' }));

@@ -53,11 +53,7 @@
 .refrain {
   display: block;
   margin-left: 2em;
-  padding-left: 1em;
-  :global([data-theme='night']) & {
-    padding-block: 0.65em;
-    padding-right: 0.7em;
-  }
+  padding: 0.65em 0.7em 0.65em 1em;
   border-left: 3px solid var(--accent);
   background: var(--refrain, transparent);
   > b {

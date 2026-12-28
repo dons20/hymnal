@@ -5,14 +5,25 @@ import { renderApp } from '@/helpers/tests';
 
 describe('Header', () => {
   afterEach(() => localStorage.clear());
-  it('links to the existing favourites and back to all hymns', async () => {
+  it('keeps the homepage, index and favourites links separate', async () => {
     const user = userEvent.setup();
     renderApp('/home', SongsDB, [1]);
     await user.click(screen.getByRole('link', { name: 'Favourites' }));
     expect(screen.getByText('1 favourite')).toBeInTheDocument();
     expect(screen.getByText(SongsDB[1].title)).toBeInTheDocument();
-    await user.click(screen.getByRole('link', { name: 'Hymns for All Times' }));
+    await user.click(screen.getByRole('link', { name: 'Index' }));
     expect(screen.getByText('5 hymns')).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: 'Hymns for All Times' }));
+    expect(screen.getByRole('heading', { name: 'Hymns for All Times' })).toBeInTheDocument();
+  });
+  it('shows offline actions directly in library settings', async () => {
+    const user = userEvent.setup();
+    renderApp('/songs/index');
+    await user.click(screen.getByRole('button', { name: 'Settings' }));
+    expect(screen.getByRole('heading', { name: 'App and offline storage' })).toBeVisible();
+    const clear = screen.getByRole('button', { name: 'Clear song cache' });
+    expect(clear).toBeVisible();
+    expect(clear.closest('details')).toBeNull();
   });
   it('keeps the two themes independent and saves the settings', async () => {
     const user = userEvent.setup();

@@ -2,7 +2,7 @@
   border-bottom: 1px solid var(--stroke);
   background: var(--raised);
 
-  > div {
+  > nav {
     display: flex;
     align-items: center;
     width: min(100%, 1160px);
@@ -29,8 +29,16 @@
   }
 }
 
+.index,
 .favourites {
-  padding-inline: 16px;
+  padding-inline: 14px;
+}
+.index:hover,
+.index[aria-current] {
+  color: var(--blue);
+  background: var(--hover);
+}
+.favourites {
   &[aria-current] svg {
     fill: currentColor;
   }
@@ -41,22 +49,32 @@
   }
 }
 
-@media (max-width: 580px) {
-  .header > div {
+@media (max-width: 660px) {
+  .header > nav {
     gap: 0;
     padding-block: 6px;
   }
   .header .brand {
-    font-size: clamp(14px, 4.4vw, 17px);
+    font-size: clamp(14px, 4.25vw, 17px);
     gap: 6px;
     svg {
       width: 22px;
     }
   }
+  .index,
   .favourites {
     padding-inline: 8px;
     span {
       display: none;
     }
+  }
+}
+
+@media (max-width: 360px) {
+  .header .brand svg {
+    display: none;
+  }
+  .header nav {
+    padding-inline: 2%;
   }
 }

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router';
+import { Navigate, Route, Routes, useLocation, useMatch, useNavigate } from 'react-router';
 import { useFullscreenElement, useWindowEvent } from '@mantine/hooks';
 import Header from '@/components/Header';
 import Presentation from '@/components/Presentation';
@@ -7,6 +7,7 @@ import Settings from '@/components/Settings';
 import { usePreferences } from '@/components/Settings/usePreferences';
 import SongDisplay from '@/components/Songs/SongDisplay';
 import SongList from '@/components/Songs/SongList';
+import Home from '@/pages/Home';
 
 export default function App() {
   const preferences = usePreferences();
@@ -52,6 +53,16 @@ export default function App() {
 
   const openSettings = () => setSettingsOpen(true);
   const list = <SongList key={location.pathname} onPresent={present} scroll={listScroll} />;
+  const homeMatch = useMatch('/home');
+  const isHome = location.pathname === '/' || !!homeMatch;
+  const home = (
+    <Home
+      dark={preferences.libraryDark}
+      toggleTheme={preferences.toggleLibrary}
+      onSettings={openSettings}
+      onPresent={present}
+    />
+  );
   const reader = <SongDisplay onPresent={present} />;
   const theme = presenting
     ? preferences.projectionLight
@@ -64,10 +75,10 @@ export default function App() {
   return (
     <div className="hymnal" ref={ref} style={preferences.style} data-theme={theme}>
       <div className="library" inert={!!presenting} aria-hidden={!!presenting}>
-        <Header onSettings={openSettings} />
+        {!isHome && <Header onSettings={openSettings} />}
         <Routes>
-          <Route path="/" element={list} />
-          <Route path="/home" element={list} />
+          <Route path="/" element={home} />
+          <Route path="/home" element={home} />
           <Route path="/songs" element={list} />
           <Route path="/songs/index" element={list} />
           <Route path="/songs/favourites" element={list} />

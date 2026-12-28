@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import styles from './Settings.module.scss';
-import { IconMinus, IconMoon, IconPlus, IconSun } from '@tabler/icons-react';
+import {
+  IconDatabase,
+  IconDownload,
+  IconMinus,
+  IconMoon,
+  IconPlus,
+  IconRefresh,
+  IconSun,
+} from '@tabler/icons-react';
 import Dialog from '@/components/Dialog';
 import { refreshSongs } from '@/helpers';
 import { useMainContext } from '@/utils/context';
@@ -46,23 +54,26 @@ function AppOptions() {
     }
   }
   return (
-    <details className={styles.options}>
-      <summary>App and offline storage</summary>
+    <section className={styles.options} aria-labelledby="offline-heading">
+      <h3 id="offline-heading">App and offline storage</h3>
       {pwa.isInstallable && (
         <button type="button" onClick={pwa.installApp}>
+          <IconDownload />
           Install app
         </button>
       )}
       {pwa.isUpdateAvailable && (
         <button type="button" onClick={pwa.updateApp}>
+          <IconRefresh />
           Update app
         </button>
       )}
       <button type="button" disabled={busy} onClick={refresh}>
+        <IconDatabase />
         {busy ? 'Clearing…' : 'Clear song cache'}
       </button>
       {failed && <p role="alert">Couldn’t clear the cache. Try again later.</p>}
-    </details>
+    </section>
   );
 }
 

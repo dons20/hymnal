@@ -4,7 +4,34 @@ import { SongsDB } from '@/data/songs';
 import { renderApp } from '@/helpers/tests';
 
 describe('Library routes', () => {
-  it.each(['/', '/home', '/songs', '/songs/index'])('opens the index at %s', (path) => {
+  it.each(['/', '/home', '/home/'])('opens the homepage at %s', (path) => {
+    renderApp(path);
+    expect(screen.getByRole('heading', { name: 'Hymns for All Times' })).toBeInTheDocument();
+    expect(screen.getByRole('searchbox')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Index' })).toHaveAttribute('href', '/songs/index');
+    expect(screen.queryByRole('banner')).not.toBeInTheDocument();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+  });
+  it('opens an exact number from home and restores the search on return', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    await user.keyboard('999');
+    expect(screen.getByRole('searchbox')).toHaveValue('5');
+    expect(screen.getAllByRole('listitem')).toHaveLength(1);
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('heading')).toHaveTextContent(SongsDB[4].title);
+    await user.click(screen.getByRole('button', { name: 'Home' }));
+    expect(screen.getByRole('searchbox')).toHaveValue('5');
+  });
+  it('takes a text search from home to the full index', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    await user.type(screen.getByRole('searchbox'), 'redeemed{Enter}');
+    expect(screen.getByRole('searchbox')).toHaveValue('redeemed');
+    expect(screen.getByRole('button', { name: 'Filters' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Index' })).toHaveAttribute('aria-current', 'page');
+  });
+  it.each(['/songs', '/songs/index'])('opens the index at %s', (path) => {
     renderApp(path);
     expect(screen.getByRole('list')).toBeInTheDocument();
     expect(screen.getByText('5 hymns')).toBeInTheDocument();

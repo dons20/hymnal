@@ -5,6 +5,9 @@
   flex-direction: column;
   padding: max(2%, env(safe-area-inset-top)) 5% max(2%, env(safe-area-inset-bottom));
   background: var(--bg);
+  :global([data-theme='light']) & {
+    background: var(--canvas);
+  }
 }
 .header,
 .buttons,
@@ -32,9 +35,12 @@
     font-weight: 500;
     margin-bottom: 24px;
   }
-  > div:first-child {
-    min-width: 0;
-    --field: var(--hover);
+}
+.entry {
+  min-width: 0;
+  --field: var(--hover);
+  :global([data-theme='light']) & {
+    --field: var(--sheet);
   }
 }
 .digits {
@@ -72,12 +78,23 @@
   }
 }
 .lookup {
-  flex: 1;
   display: flex;
   flex-direction: column;
   min-height: 0;
   width: min(100%, 860px);
-  margin: 18px auto 0;
+  margin: 18px auto auto;
+  padding: clamp(14px, 2.5cqw, 28px);
+  padding-bottom: 6px;
+  ul {
+    flex: auto;
+    padding-bottom: 0;
+  }
+  li:last-child {
+    border: 0;
+  }
+  li b {
+    color: var(--accent);
+  }
 }
 .tools {
   gap: 12px;
@@ -126,6 +143,9 @@
   .match {
     min-height: 1.4em;
     margin: 12px 0;
+  }
+  .lookup {
+    padding: 10px 7px 4px;
   }
   .tools {
     gap: 4px;
