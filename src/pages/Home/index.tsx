@@ -5,7 +5,6 @@ import {
   IconArrowRight,
   IconBook,
   IconHeart,
-  IconListNumbers,
   IconMoon,
   IconSun,
 } from '@tabler/icons-react';
@@ -106,7 +105,8 @@ export default function Home({ dark, toggleTheme, onSettings, onPresent }: Props
             query={query}
             onChange={(value) => setParams(value ? { query: value } : {}, { replace: true })}
             onEnter={submit}
-            label="Search by hymn number, title or words"
+            label="Search hymns and songs by number, title or words"
+            placeholder="Search hymns and songs..."
             quickNumbers
           />
           {searching && (
@@ -131,11 +131,10 @@ export default function Home({ dark, toggleTheme, onSettings, onPresent }: Props
           )}
         </div>
         <nav aria-label="Library">
-          <Link to="/songs/index" className="primary">
-            <IconListNumbers />
-            Index
+          <Link to="/songs/index" className={styles.browse}>
+            Browse All Songs
           </Link>
-          <Link to="/songs/favourites" className="outline">
+          <Link to="/songs/favourites" className={styles.favourites}>
             <IconHeart />
             Favourites
           </Link>

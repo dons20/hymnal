@@ -29,12 +29,12 @@
   }
 }
 
-.index,
+.songs,
 .favourites {
   padding-inline: 14px;
 }
-.index:hover,
-.index[aria-current] {
+.songs:hover,
+.songs[aria-current] {
   color: var(--blue);
   background: var(--hover);
 }
@@ -61,7 +61,7 @@
       width: 22px;
     }
   }
-  .index,
+  .songs,
   .favourites {
     padding-inline: 8px;
     span {

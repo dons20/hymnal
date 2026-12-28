@@ -4,6 +4,7 @@
   --note: #133559;
   --field: #ffffffad;
   --edge: #376995;
+  --browse-hover: #073b85;
   position: relative;
   isolation: isolate;
   flex: 1;
@@ -14,7 +15,11 @@
     --note: #fff;
     --field: #0a3873d9;
     --edge: #c0dbf6;
+    --browse-hover: #e2f2ff;
     background: linear-gradient(135deg, #0d47a1, #1565c0, #1976d2);
+    .favourites {
+      --heart-bg: #082f63;
+    }
     .utilities,
     .content nav,
     .search > div:first-child {
@@ -104,15 +109,61 @@
   }
   nav {
     display: flex;
-    justify-content: center;
-    margin-top: 26px;
-    gap: 14px;
+    flex-wrap: wrap;
+    width: min(100%, 380px);
+    margin: 26px auto 0;
+    gap: clamp(8px, 2.8cqw, 14px);
     a {
+      flex: 1 0 max-content;
+      max-width: 100%;
       min-height: 48px;
-      width: min(42%, 165px);
+      padding-inline: 8px;
+      font-size: clamp(16px, 4.6cqw, 17px);
+      box-shadow: 0 2px 5px #062c5814;
+      &:focus-visible {
+        outline-offset: 3px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          background-color 160ms,
+          border-color 160ms,
+          color 160ms,
+          box-shadow 160ms,
+          transform 160ms ease-out;
+        &:is(:hover, :focus-visible):not(:active) {
+          transform: translateY(-2px);
+        }
+      }
+      &:is(:hover, :focus-visible):not(:active) {
+        box-shadow: 0 7px 16px -4px #062c5866;
+      }
     }
-    a:last-child svg {
+  }
+  .browse {
+    background: var(--blue);
+    color: var(--hot);
+    &:is(:hover, :focus-visible) {
+      background: var(--browse-hover);
+    }
+  }
+  .favourites {
+    color: var(--blue);
+    background: var(--field);
+    border: 1px solid var(--edge);
+    svg {
       color: var(--heart);
+      fill: transparent;
+      @media (prefers-reduced-motion: no-preference) {
+        transition: fill 160ms;
+      }
+    }
+    &:is(:hover, :focus-visible) {
+      background: var(--heart-bg);
+      color: var(--heart);
+      border-color: currentColor;
+      svg {
+        fill: currentColor;
+      }
     }
   }
 }

@@ -1,16 +1,12 @@
 import { Fragment } from 'react';
 import styles from './SongDisplay.module.scss';
 import { Helmet } from '@dr.pogodin/react-helmet';
-import {
-  IconArrowLeft,
-  IconChevronLeft,
-  IconChevronRight,
-  IconPresentation,
-} from '@tabler/icons-react';
+import { IconArrowLeft, IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router';
 import { useWindowEvent } from '@mantine/hooks';
 import { useMainContext } from '@/utils/context';
 import Favourite from '../Favourite';
+import PresentIcon from '../PresentIcon';
 
 function Chorus({ song }: { song: Song }) {
   return (
@@ -58,7 +54,7 @@ export default function SongDisplay({ onPresent }: { onPresent: (song: Song) => 
           </button>
           <Favourite number={song.number} />
           <button type="button" className="primary" onClick={() => onPresent(song)}>
-            <IconPresentation />
+            <PresentIcon />
             Present
           </button>
         </div>

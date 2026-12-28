@@ -1,5 +1,5 @@
 import styles from './Header.module.scss';
-import { IconAdjustments, IconBook, IconHeart, IconListNumbers } from '@tabler/icons-react';
+import { IconAdjustments, IconBook, IconHeart, IconMusic } from '@tabler/icons-react';
 import { Link, NavLink, useLocation } from 'react-router';
 
 export default function Header({ onSettings }: { onSettings: () => void }) {
@@ -12,16 +12,16 @@ export default function Header({ onSettings }: { onSettings: () => void }) {
           Hymns for All Times
         </Link>
         <Link
-          className={styles.index}
+          className={styles.songs}
           to="/songs/index"
-          aria-label="Index"
-          title="Index"
+          aria-label="Songs"
+          title="Songs"
           aria-current={
             ['/songs', '/songs/index', '/search'].includes(pathname) ? 'page' : undefined
           }
         >
-          <IconListNumbers />
-          <span>Index</span>
+          <IconMusic />
+          <span>Songs</span>
         </Link>
         <NavLink
           className={styles.favourites}

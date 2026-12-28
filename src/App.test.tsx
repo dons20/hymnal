@@ -7,8 +7,13 @@ describe('Library routes', () => {
   it.each(['/', '/home', '/home/'])('opens the homepage at %s', (path) => {
     renderApp(path);
     expect(screen.getByRole('heading', { name: 'Hymns for All Times' })).toBeInTheDocument();
-    expect(screen.getByRole('searchbox')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Index' })).toHaveAttribute('href', '/songs/index');
+    expect(screen.getByRole('searchbox')).toHaveAttribute(
+      'placeholder',
+      'Search hymns and songs...'
+    );
+    const browse = screen.getByRole('link', { name: 'Browse All Songs' });
+    expect(browse).toHaveAttribute('href', '/songs/index');
+    expect(browse.querySelector('svg')).toBeNull();
     expect(screen.queryByRole('banner')).not.toBeInTheDocument();
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
   });
@@ -29,7 +34,7 @@ describe('Library routes', () => {
     await user.type(screen.getByRole('searchbox'), 'redeemed{Enter}');
     expect(screen.getByRole('searchbox')).toHaveValue('redeemed');
     expect(screen.getByRole('button', { name: 'Filters' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Index' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Songs' })).toHaveAttribute('aria-current', 'page');
   });
   it.each(['/songs', '/songs/index'])('opens the index at %s', (path) => {
     renderApp(path);

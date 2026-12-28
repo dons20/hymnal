@@ -1,9 +1,10 @@
 import { memo, Ref } from 'react';
 import styles from './Results.module.scss';
-import { IconCornerDownLeft, IconPresentation } from '@tabler/icons-react';
+import { IconCornerDownLeft } from '@tabler/icons-react';
 import { Link } from 'react-router';
 import { useMainContext } from '@/utils/context';
 import Favourite from './Favourite';
+import PresentIcon from './PresentIcon';
 import { numeric, Result } from './search';
 
 function highlight(text: string, query: string) {
@@ -64,7 +65,7 @@ function ResultRow({
             title={label}
             onClick={() => onPresent(song)}
           >
-            <IconPresentation />
+            <PresentIcon />
           </button>
         </>
       )}

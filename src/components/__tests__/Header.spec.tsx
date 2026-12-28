@@ -11,7 +11,7 @@ describe('Header', () => {
     await user.click(screen.getByRole('link', { name: 'Favourites' }));
     expect(screen.getByText('1 favourite')).toBeInTheDocument();
     expect(screen.getByText(SongsDB[1].title)).toBeInTheDocument();
-    await user.click(screen.getByRole('link', { name: 'Index' }));
+    await user.click(screen.getByRole('link', { name: 'Songs' }));
     expect(screen.getByText('5 hymns')).toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: 'Hymns for All Times' }));
     expect(screen.getByRole('heading', { name: 'Hymns for All Times' })).toBeInTheDocument();

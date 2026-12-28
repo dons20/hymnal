@@ -6,13 +6,13 @@ Hymns for All Times is an offline-capable hymnal built with React, TypeScript, M
 
 ## Finding and reading a hymn
 
-On the homepage, type a hymn number and press Enter to open it. Search by title or lyrics to preview up to four matches. Press Enter to see all matches in the index. Select **Hymns for All Times** to return home or **Index** to browse the full book.
+On the homepage, type a hymn number and press Enter to open it. Search by title or lyrics to preview up to four matches. Press Enter to see all matches in the index. Select **Browse All Songs** on the homepage or **Songs** in the header to browse the full book. Select **Hymns for All Times** to return home.
 
 In the index, press Enter to open the first result. Use the heart to save a favourite on this device. Settings lets you choose fonts, text size and separate themes for reading and projection. The **App and offline storage** section includes the song cache and any available install or update actions.
 
 ## Presenting
 
-Select the projector icon in the library or **Present** in the reader. The app requests full screen when the browser allows it. To reveal the controls, pause the pointer at the bottom, tap the chevron or press Tab. On a mirrored display, the congregation can also see the controls and search.
+Select the projection screen icon in the library or **Present** in the reader. The app requests full screen when the browser allows it. To reveal the controls, pause the pointer at the bottom, tap the chevron or press Tab. On a mirrored display, the congregation can also see the controls and search.
 
 Each segment at the top represents one verse or chorus. The vertical indicator on the right shows how far you’ve scrolled within a longer section. On touch screens, tap the search field in **Next hymn** to bring up the keyboard.
 

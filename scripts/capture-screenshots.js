@@ -49,14 +49,14 @@ async function capture(browser, mobile) {
     await activate(button(name));
     await page.getByRole('button', { name, exact: true, pressed: true }).waitFor();
   }
-  const index = page.getByRole('link', { name: 'Index', exact: true });
+  const browse = page.getByRole('link', { name: 'Browse All Songs', exact: true });
   await shot('home-light');
   await activate(button('Toggle color scheme'));
   await shot('home-dark');
   await activate(button('Toggle color scheme'));
   await search.fill('solid rock');
   await shot('home-search');
-  await activate(index);
+  await activate(browse);
   for (const number of [2, 5]) await save(number);
   await shot('library-light');
   await activate(button('Filters'));
@@ -77,7 +77,7 @@ async function capture(browser, mobile) {
   await activate(page.getByRole('link', { name: 'Favourites' }));
   await shot('favourites');
   await activate(page.getByRole('link', { name: 'Hymns for All Times' }));
-  await activate(index);
+  await activate(browse);
   await shot('library-dark');
   await search.fill('133');
   await shot('number');
