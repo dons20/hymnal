@@ -17,16 +17,35 @@ export function createCtx<A extends {} | null>() {
   return [useCtx, ctx.Provider, ctx.Consumer] as const; // 'as const' makes TypeScript infer a tuple
 }
 
-// Keep the original zero-based keys so existing favourites survive upgrades.
+// Keep the original zero-based storage keys. Translating at the storage boundary
+// lets old and new tabs share favourites without rewriting them on each upgrade.
+const removedIndex = 449 - 1;
+const retainedIndex = 444 - 1;
+
 let store: LocalForage | undefined;
-export function favouritesStore() {
+function favouritesStore() {
   store ??= localForage.createInstance({ name: 'Songs', storeName: 'Favourites' });
   return store;
 }
 
-export function saveFavourite(index: number, saved: boolean) {
+export async function readFavourites() {
+  const indexes = new Set<number>();
+  await favouritesStore().iterate((key: number) => {
+    if (key === removedIndex) indexes.add(retainedIndex);
+    else indexes.add(key > removedIndex ? key - 1 : key);
+  });
+  return [...indexes];
+}
+
+export async function saveFavourite(index: number, saved: boolean) {
   const favourites = favouritesStore();
-  return saved ? favourites.setItem(String(index), index) : favourites.removeItem(String(index));
+  const key = index >= removedIndex ? index + 1 : index;
+  if (saved) {
+    await favourites.setItem(String(key), key);
+  } else {
+    await favourites.removeItem(String(key));
+    if (index === retainedIndex) await favourites.removeItem(String(removedIndex));
+  }
 }
 
 export async function refreshSongs() {

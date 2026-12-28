@@ -1,7 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { indexSongs, search } from '@/components/Songs/search';
-import { numberedSongs } from '@/data/catalogue';
 import { SongsDB } from '@/data/songs';
 import { saveFavourite } from '@/helpers';
 import { renderApp } from '@/helpers/tests';
@@ -13,49 +12,45 @@ vi.mock('@/helpers', async (importOriginal) => ({
 }));
 
 describe('Hymn index', () => {
-  it('lists duplicate lyrics once while keeping every book number searchable', () => {
-    const songs = numberedSongs(hymns.songs);
-    expect(songs.map((song) => song.number)).toEqual(Array.from({ length: 455 }, (_, i) => i + 1));
+  it('contains one complete copy of hymn 444 and a continuous, unique catalogue', () => {
+    const { songs } = hymns;
+    expect(songs.map(({ number }) => number)).toEqual(Array.from({ length: 454 }, (_, i) => i + 1));
+    const lyrics = songs.map((song) => JSON.stringify([song.verse, song.chorus, song.chorusParts]));
+    expect(new Set(lyrics).size).toBe(songs.length);
     const index = indexSongs(songs);
-    const browse = search(index, '');
-    expect(browse).toHaveLength(454);
-    const lyrics = browse.map(({ song }) =>
-      JSON.stringify([song.verse, song.chorus, song.chorusParts])
-    );
-    expect(new Set(lyrics).size).toBe(browse.length);
-    expect(search(index, 'Just when I need Him').map(({ song }) => song.number)).toEqual([444]);
-    for (const number of [444, 449]) {
-      const results = search(index, String(number));
-      expect(results).toHaveLength(1);
-      expect(results[0].song).toMatchObject({
-        number,
-        title: 'Just when I need Him most',
-        author: 'William C. Poole',
-      });
-    }
+    const matches = search(index, 'Just when I need Him');
+    expect(matches).toHaveLength(1);
+    expect(matches[0].song).toMatchObject({
+      number: 444,
+      title: 'Just when I need Him most',
+      author: 'William C. Poole',
+      chorus: expect.stringMatching(/\S/),
+    });
+    expect(matches[0].song.verse).toHaveLength(4);
+    expect(search(index, '449')[0].song.title).toBe('Just a closer walk with thee');
+    expect(search(index, '455')).toHaveLength(0);
   });
 
-  it('shares a single heart across both numbers and honours both old favourite keys', async () => {
+  it('uses the revised numbers in the reader and next hymn entry', async () => {
     const user = userEvent.setup();
-    const songs = numberedSongs(hymns.songs);
-    renderApp('/songs/favourites', songs, [448]);
-    expect(screen.getByText('1 favourite')).toBeInTheDocument();
-    expect(screen.getByText('Also hymn 449')).toBeInTheDocument();
-    await user.keyboard('449{Enter}');
-    expect(screen.getByText(/Also hymn 444/)).toBeInTheDocument();
-    const heart = screen.getByRole('button', { name: 'Favourite hymn 449' });
-    expect(heart).toHaveAttribute('aria-pressed', 'true');
-    await user.click(heart);
-    expect(saveFavourite).toHaveBeenCalledWith(448, false);
-    expect(saveFavourite).toHaveBeenCalledWith(443, false);
-    await user.click(heart);
-    expect(saveFavourite).toHaveBeenCalledWith(443, true);
-    await user.click(screen.getByRole('button', { name: 'Favourites' }));
-    await user.clear(screen.getByRole('searchbox'));
-    expect(screen.getByRole('button', { name: 'Favourite hymn 444' })).toHaveAttribute(
-      'aria-pressed',
-      'true'
+    renderApp('/song/448', hymns.songs);
+    await user.click(screen.getByRole('link', { name: 'Next hymn' }));
+    expect(screen.getByRole('heading')).toHaveTextContent('Just a closer walk with thee');
+    await user.click(screen.getByRole('button', { name: 'Present' }));
+    await user.keyboard('n455');
+    expect(screen.getByRole('searchbox')).toHaveValue('454');
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('main', { name: 'Hymn projection' })).toHaveTextContent(
+      'O God, our help in ages past'
     );
+    await user.click(screen.getByRole('button', { name: 'Leave presentation' }));
+    expect(screen.queryByRole('link', { name: 'Next hymn' })).not.toBeInTheDocument();
+  });
+
+  it('keeps a bookmark for the former last hymn working', () => {
+    renderApp('/song/455', hymns.songs);
+    expect(screen.getByRole('heading')).toHaveTextContent('O God, our help in ages past');
+    expect(screen.getByRole('button', { name: 'Favourite hymn 454' })).toBeInTheDocument();
   });
 
   it('matches exact numbers and clamps to the final hymn', async () => {

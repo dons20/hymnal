@@ -5,8 +5,6 @@ declare interface VocalPart {
 
 declare interface Song {
   number: number;
-  alsoNumbered?: number;
-  aliasOf?: number;
   title: string;
   verse: string[];
   chorus: string;

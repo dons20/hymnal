@@ -7,6 +7,7 @@ import { useWindowEvent } from '@mantine/hooks';
 import { useMainContext } from '@/utils/context';
 import Favourite from '../Favourite';
 import PresentIcon from '../PresentIcon';
+import { clampNumber } from '../search';
 
 function Chorus({ song }: { song: Song }) {
   return (
@@ -25,7 +26,7 @@ function Chorus({ song }: { song: Song }) {
 }
 
 export default function SongDisplay({ onPresent }: { onPresent: (song: Song) => void }) {
-  const { songID } = useParams();
+  const { songID = '' } = useParams();
   const { songs } = useMainContext();
   const { state } = useLocation();
   const navigate = useNavigate();
@@ -39,9 +40,10 @@ export default function SongDisplay({ onPresent }: { onPresent: (song: Song) => 
     if (event.key === 'Escape' && !document.querySelector('dialog[open], .library[inert]')) back();
   });
 
+  // A bookmark for the former last hymn should still open the end of the book.
+  const number = clampNumber(songID, songs.length);
+  if (number !== songID) return <Navigate to={`/song/${number}`} replace state={state} />;
   if (!song) return <Navigate to="/songs/index" replace />;
-  const alternate = song.alsoNumbered ?? song.aliasOf;
-  const details = [song.author, alternate && `Also hymn ${alternate}`].filter(Boolean).join(' · ');
 
   return (
     <main key={song.number}>
@@ -54,7 +56,7 @@ export default function SongDisplay({ onPresent }: { onPresent: (song: Song) => 
             <IconArrowLeft />
             {state?.backLabel ?? (state?.saved ? 'Favourites' : 'Hymns')}
           </button>
-          <Favourite song={song} />
+          <Favourite number={song.number} />
           <button type="button" className="primary" onClick={() => onPresent(song)}>
             <PresentIcon />
             Present
@@ -64,7 +66,7 @@ export default function SongDisplay({ onPresent }: { onPresent: (song: Song) => 
           <strong>{song.number}</strong>
           <div>
             <h1>{song.title}</h1>
-            {details && <p>{details}</p>}
+            {song.author && <p>{song.author}</p>}
           </div>
         </div>
         {song.verse.map((verse, i) => (

@@ -12,7 +12,7 @@ In the index, press Enter to open the first result. Use the heart to save a favo
 
 The sun or moon in the header switches the theme for the current view. The library and presentation remember their choices separately. On very narrow screens, both controls remain available in Settings.
 
-Hymns 444 and 449 share the same lyrics and favourite. The index lists the hymn once under 444. You can still open or present either number directly.
+The book has 454 hymns. **Just when I need Him most** is hymn 444. Removing its duplicate moved hymns 450–455 to 449–454. Saved favourites follow the songs. Numbered links use the new numbering.
 
 On wide screens, use **Settings → Library background** to choose Music (the default), Endpapers, Stained glass or Plain. The artwork stays still beside the songs and fades away on smaller screens. Your choice is saved on this device and has no effect on the homepage or projection.
 
