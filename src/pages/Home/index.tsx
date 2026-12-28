@@ -15,6 +15,22 @@ import { clampNumber, numeric, useResults } from '@/components/Songs/search';
 import SearchBox from '@/components/Songs/SearchBox';
 import { useMainContext } from '@/utils/context';
 
+// Each note starts partway across the screen and keeps its own tempo.
+const notes = [
+  ['♪', 24, 20],
+  ['♫', 72, 25],
+  ['♬', 43, 18],
+  ['♩', 87, 22],
+  ['♭', 9, 24],
+  ['♮', 66, 19],
+  ['♯', 18, 21],
+  ['♫', 81, 23],
+  ['♩', 34, 26],
+  ['♬', 12, 17],
+  ['♪', 64, 20],
+  ['♫', 89, 22],
+] as const;
+
 type Props = {
   dark: boolean;
   toggleTheme: () => void;
@@ -50,9 +66,21 @@ export default function Home({ dark, toggleTheme, onSettings, onPresent }: Props
             />
           ))}
         </svg>
-        {['♫', '♪', '♩', '♪', '♫', '♩'].map((note, i) => (
-          <span key={i}>{note}</span>
-        ))}
+        <div className={styles.notes}>
+          {notes.map(([symbol, start, seconds], i) => (
+            <span
+              key={i}
+              style={{
+                top: `${8 + i * 7.4}%`,
+                transform: `translateX(${start}cqw)`,
+                animationDuration: `${seconds}s`,
+                animationDelay: `${(start / 100 - 1) * seconds}s`,
+              }}
+            >
+              {symbol}
+            </span>
+          ))}
+        </div>
       </div>
       <div className={styles.utilities}>
         <button

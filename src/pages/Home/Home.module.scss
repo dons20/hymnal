@@ -1,19 +1,37 @@
 .home {
+  --title: #0d4d9d;
+  --subtitle: #234973;
+  --note: #133559;
+  --field: #ffffffad;
+  --edge: #376995;
   position: relative;
   isolation: isolate;
   flex: 1;
-  background: linear-gradient(155deg, #fafbfd 10%, #e9f2ff 58%, #cedffb);
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb, #90caf9);
   :global([data-theme='night']) & {
-    background: linear-gradient(155deg, #282829 0%, #191a1e 60%, #202a37);
+    --title: #fff;
+    --subtitle: #fff;
+    --note: #fff;
+    --field: #0a3873d9;
+    --edge: #c0dbf6;
+    background: linear-gradient(135deg, #0d47a1, #1565c0, #1976d2);
+    .utilities,
+    .content nav,
+    .search > div:first-child {
+      --blue: #fff;
+      --hot: #0d47a1;
+      --hover: #08356e;
+      --sub: #d5eaff;
+    }
   }
 }
 .backdrop {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
   z-index: -1;
-  color: var(--blue);
-  opacity: 0.25;
+  color: var(--note);
   svg {
     position: absolute;
     bottom: 0;
@@ -22,47 +40,43 @@
     stroke: currentColor;
     fill: none;
     stroke-width: 1.25;
-    opacity: 0.54;
+    opacity: 0.1;
   }
+}
+.notes {
+  position: absolute;
+  inset: 0;
+  // Fade notes as they pass behind the title and search controls.
+  mask-image: radial-gradient(
+    ellipse min(90cqw, 670px) min(42cqh, 325px) at 50% 47%,
+    transparent 62%,
+    black
+  );
   span {
     position: absolute;
-    font: clamp(28px, 3.6vw, 60px)/1 serif;
-    transform: rotate(-12deg);
-    &:nth-of-type(1) {
-      left: 8%;
-      bottom: 13%;
-    }
-    &:nth-of-type(2) {
-      left: 22%;
-      bottom: 6%;
-    }
-    &:nth-of-type(3) {
-      left: 68%;
-      bottom: 9%;
-    }
-    &:nth-of-type(4) {
-      right: 9%;
-      bottom: 18%;
-    }
-    &:nth-of-type(5) {
-      right: 16%;
-      top: 19%;
-    }
-    &:nth-of-type(6) {
-      left: 12%;
-      top: 25%;
-    }
+    left: 0;
+    font:
+      clamp(22px, 3.5vw, 42px)/1 'Segoe UI Symbol',
+      'Apple Symbols',
+      'DejaVu Sans',
+      serif;
+    opacity: 0.28;
     @media (prefers-reduced-motion: no-preference) {
-      animation: float 8s ease-in-out infinite alternate;
-      &:nth-of-type(even) {
-        animation-delay: -6s;
-      }
+      animation-name: glide;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
     }
   }
 }
-@keyframes float {
+.home[data-searching='true'] .notes {
+  mask-image: linear-gradient(to right, black, transparent 22% 78%, black);
+}
+@keyframes glide {
+  from {
+    transform: translateX(100cqw);
+  }
   to {
-    transform: translateY(-12px) rotate(6deg);
+    transform: translateX(-100%);
   }
 }
 .utilities {
@@ -80,9 +94,10 @@
     color: var(--title);
     font-size: clamp(27px, 6.5vw, 68px);
     letter-spacing: -0.04em;
+    text-shadow: 0 2px 4px #062c581c;
   }
   > p {
-    color: var(--sub);
+    color: var(--subtitle);
     font-size: clamp(17px, 1.8vw, 22px);
     margin: 14px auto 34px;
     text-wrap: balance;
@@ -107,7 +122,7 @@
   justify-content: center;
   gap: 16px;
   margin-bottom: 14px;
-  color: var(--accent);
+  color: var(--title);
   svg {
     width: 48px;
     height: 48px;
@@ -125,11 +140,10 @@
 .search {
   width: min(100%, 640px);
   margin-inline: auto;
-  --field: var(--sheet);
   > div:first-child {
     height: 60px;
     border-radius: 14px;
-    box-shadow: 0 6px 20px #15345d12;
+    box-shadow: 0 6px 20px #15345d1a;
     &:focus-within {
       box-shadow: 0 0 0 2px var(--blue);
     }
@@ -157,6 +171,12 @@
   }
 }
 @media (max-width: 600px) {
+  .notes {
+    mask-image: linear-gradient(black 9%, transparent 21% 66%, black 76%);
+  }
+  .home[data-searching='true'] .notes {
+    visibility: hidden;
+  }
   .content h1 {
     font-size: clamp(27px, 8.6vw, 45px);
   }
@@ -172,9 +192,6 @@
   }
   .matches {
     padding: 0 6px;
-  }
-  .backdrop span:nth-of-type(n + 5) {
-    display: none;
   }
   .home[data-searching='true'] .content {
     margin-top: 6px;
