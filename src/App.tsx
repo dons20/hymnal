@@ -9,6 +9,7 @@ import SongDisplay from '@/components/Songs/SongDisplay';
 import SongList from '@/components/Songs/SongList';
 import ThemeToggle from '@/components/ThemeToggle';
 import Home from '@/pages/Home';
+import { applyChromeColors, isHomePath } from '@/theme/chrome';
 import { useMainContext } from '@/utils/context';
 
 function LibraryLayout({ header }: { header: ReactNode }) {
@@ -101,6 +102,10 @@ export default function App() {
     : preferences.libraryDark
       ? 'night'
       : 'light';
+  const screen = presenting ? 'presentation' : isHomePath(location.pathname) ? 'home' : 'library';
+
+  // Keep the system bars and page canvas in step with what is on screen.
+  useLayoutEffect(() => applyChromeColors(screen, theme !== 'light'), [screen, theme]);
 
   return (
     <div className="hymnal" ref={ref} style={preferences.style} data-theme={theme}>

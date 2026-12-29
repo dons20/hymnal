@@ -11,6 +11,10 @@ body,
   height: 100%;
   margin: 0;
 }
+// The canvas colour is set on <html> to match the current screen. See theme/chrome.ts.
+body {
+  background: inherit;
+}
 
 .hymnal {
   --bg: #fff;
