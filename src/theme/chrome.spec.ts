@@ -37,6 +37,14 @@ describe('chrome colours', () => {
     expect(beforePaint).toEqual([themeColor(), root.style.backgroundColor]);
   });
 
+  it('matches the fixed Android bottom bar to the night home page', () => {
+    const config = readFileSync(path.join(process.cwd(), 'vite.config.mjs'), 'utf8');
+    applyChromeColors('home', true);
+    const canvas = root.style.backgroundColor;
+    root.style.backgroundColor = config.match(/theme_color: '(#\w+)'/)![1];
+    expect(root.style.backgroundColor).toBe(canvas);
+  });
+
   it('follows the current page and presentation mode', async () => {
     const user = userEvent.setup();
     renderApp('/song/1');

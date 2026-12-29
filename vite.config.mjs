@@ -48,8 +48,10 @@ export default defineConfig({
         id: '/',
         scope: '/',
         display: 'standalone',
-        theme_color: '#0d47a1',
-        background_color: '#0d47a1',
+        // Android paints an installed app's bottom bar with theme_color, whatever the page sets.
+        // Keep it equal to the bottom of the night home page. See src/theme/chrome.ts.
+        theme_color: '#0a1929',
+        background_color: '#0a1929',
         prefer_related_applications: false,
         icons: [
           { src: '/favicon-16x16.png', type: 'image/png', sizes: '16x16' },

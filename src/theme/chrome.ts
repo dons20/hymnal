@@ -4,6 +4,9 @@
  * `bar` feeds the `theme-color` meta tag and matches the top of the screen.
  * `canvas` is the `<html>` background and matches the bottom of the screen.
  *
+ * Chrome on Android ignores both for the bottom bar of an installed app. It uses the manifest's
+ * fixed `theme_color`, so that matches the bottom of the night home page.
+ *
  * These follow the tokens in index.scss and the gradients in Home.module.scss. The inline
  * script in index.html repeats the home and library values so they apply before first paint.
  * chrome.spec.ts fails if that script gets out of step.
@@ -11,7 +14,7 @@
 const chromeColors = {
   home: {
     light: { bar: '#e3f2fd', canvas: '#90caf9' },
-    dark: { bar: '#0a1929', canvas: '#0d2f5c' },
+    dark: { bar: '#0d2f5c', canvas: '#0a1929' },
   },
   library: {
     light: { bar: '#f8fafd', canvas: '#ffffff' },
