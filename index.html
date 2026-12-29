@@ -8,7 +8,23 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#1890ff" />
+    <meta name="theme-color" content="#0d47a1" />
+    <script id="chrome-colors">
+      // Apply the saved theme before first paint. Keep colours in sync with src/theme/chrome.ts
+      (function () {
+        var scheme = 'light';
+        try {
+          if (localStorage.getItem('mantine-color-scheme-value') === 'dark') scheme = 'dark';
+        } catch (e) {}
+        var colors = /^\/(home\/?)?$/.test(location.pathname)
+          ? { light: ['#e3f2fd', '#90caf9'], dark: ['#0a1929', '#0d2f5c'] }
+          : { light: ['#f8fafd', '#ffffff'], dark: ['#27272b', '#1d1d20'] };
+        var root = document.documentElement;
+        root.setAttribute('data-mantine-color-scheme', scheme);
+        root.style.backgroundColor = colors[scheme][1];
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', colors[scheme][0]);
+      })();
+    </script>
     <meta name="author" content="Keno Clayton" />
     <meta name="revised" content="Monday, September 22nd, 2025, 8:00 am" />
     <meta name="copyright" content="Clayton Innovations" />
