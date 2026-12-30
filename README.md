@@ -91,5 +91,3 @@ Get started by ensuring you have an up-to-date version of Node.js (LTS recommend
 - `APP_URL=http://localhost:4173 node scripts/capture-screenshots.js` - Refresh the screenshots against the running preview. Install Chromium first with `npx playwright install chromium`.
 
 To test offline use and updates, run `npm run build` and then `npm run preview`. Leave the tab open and rebuild in another terminal. A visible localhost preview checks every 10 seconds. Hosted builds check hourly. Both check when you return to the app or reconnect. A ready update waits for you to leave presentation mode, close dialogs and finish editing a search.
-
-Optional: Storybook is available for component development via `npm run storybook`.

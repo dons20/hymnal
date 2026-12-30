@@ -21,7 +21,6 @@
 - **Run Tests**: `yarn test` or `npm run test` (runs typecheck, lint, prettier, vitest, build)
 - **Build**: `yarn build` or `npm run build`
 - **Analyze Bundle**: `yarn analyze` (after build)
-- **Storybook**: `yarn storybook` (for component dev)
 
 ## Project Conventions
 

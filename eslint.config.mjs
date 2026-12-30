@@ -9,8 +9,5 @@ export default defineConfig(
       curly: ['error', 'multi-line'],
     },
   },
-  { ignores: ['**/*.{mjs,cjs,js,d.ts,d.mts}', './.storybook/main.ts'] },
-  {
-    files: ['**/*.story.tsx'],
-  }
+  { ignores: ['**/*.{mjs,cjs,js,d.ts,d.mts}'] },
 );
