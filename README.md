@@ -69,11 +69,13 @@ The hymn number and title stay in the upper left. Each segment at the top repres
 
 </details>
 
-## Copyright
+## License and copyright
 
-I claim no ownership to any of the included song lyrics. If you are the copyright holder to any of these songs, and you'd like them to be removed, please open an issue or send me an email at keno@claytoninnovations.com.
+The hymnal's code is available under the [MIT License](./LICENSE).
 
-This project will in no way seek any form of monetization and is just a fun side project.
+The license does not cover the hymns. Some are in the public domain. The others remain subject to the rights of their individual copyright holders.
+
+For takedown requests, email [support@claytoninnovations.com](mailto:support@claytoninnovations.com) or [open a GitHub issue](https://github.com/dons20/hymnal/issues).
 
 ## Contributing
 
